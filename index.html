@@ -2354,6 +2354,7 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 </nav>
 
 <div class="navbar" id="navbar">
+<button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="nav-center">
     <span class="topbar-brand-mark" aria-hidden="true">F</span>
     <span>FizzMC</span>
@@ -3330,13 +3331,13 @@ box.tabIndex=0;box.setAttribute('role','button');box.onkeydown=e=>{if(e.key==='E
 })();
 </script>
 <style>
-#navbar #menuBtn{display:none!important}
+#navbar #navToggle{display:none!important}
 @media (max-width:768px){
 body{margin-left:0!important}
 #sideNav.sidenav{width:min(270px,82vw)!important;transform:translateX(-105%)!important;visibility:hidden;transition:transform .35s,visibility .35s}
-#sideNav.sidenav.open{transform:none!important;visibility:visible}
-.nav-backdrop{display:block}
-#navbar #menuBtn{display:flex!important;flex:none}
+#sideNav.sidenav.is-open{transform:none!important;visibility:visible}
+#navBackdrop{display:block!important}
+#navbar #navToggle{display:flex!important;flex:none}
 .navbar{padding-left:12px!important;padding-right:12px!important;justify-content:flex-start!important}
 .navbar-actions{margin-left:auto;flex-wrap:nowrap!important}
 #datetime{display:none}
@@ -3354,15 +3355,6 @@ body{margin-left:0!important}
 .shop#ranks .features,.shop#ranks .features .section-inner{padding-left:0!important;padding-right:0!important}
 }
 </style>
-<script>
-(()=>{const nav=document.getElementById('sideNav'),bg=document.getElementById('navBackdrop'),b=document.createElement('button');
-b.id='menuBtn';b.type='button';b.className='nav-toggle';b.setAttribute('aria-label','Menu');b.innerHTML='<span></span><span></span><span></span>';
-document.getElementById('navbar').prepend(b);
-const set=o=>{nav.classList.toggle('open',o);bg.classList.toggle('is-open',o);b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o);document.body.classList.toggle('nav-open',o)};
-b.onclick=()=>set(!nav.classList.contains('open'));
-bg.addEventListener('click',()=>set(false));nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>{if(innerWidth>768)set(false)});
-})();
-</script>
+
 </body>
 </html>
