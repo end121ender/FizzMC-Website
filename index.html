@@ -2321,6 +2321,14 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 .has-logo{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;overflow:hidden}
 .has-logo img{width:100%!important;height:100%!important;object-fit:contain;display:block}
 </style>
+<style>
+.hero-logo{position:absolute;left:8%;top:80px;width:clamp(120px,13vw,190px);border-radius:28px;rotate:-12deg;opacity:1;pointer-events:none;z-index:1}
+@media (max-width:1200px){.hero-logo{position:relative;left:auto;top:auto;display:block;width:110px;margin:0 auto 36px}}
+</style>
+<style>
+.hero-axolotl{position:absolute;right:8%;bottom:110px;width:clamp(120px,13vw,190px);rotate:12deg;pointer-events:none;z-index:1}
+@media (max-width:1200px){.hero-axolotl{position:relative;right:auto;bottom:auto;display:block;width:110px;margin:12px auto 0}}
+</style>
 </head>
 
 <body>
@@ -2371,6 +2379,7 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 </div>
 
 <section class="hero">
+<img class="hero-logo" src="logo.png" alt="" onerror="this.remove()">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="section-inner">
     <span class="eyebrow reveal">Survival reimagined</span>
@@ -2390,6 +2399,7 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
       <button type="button" class="btn" onclick="scrollToShop()">Shop</button>
     </div>
   </div>
+<img class="hero-axolotl" src="axolotl.png" alt="" onerror="this.remove()">
 </section>
 
 <!-- Play Now Modal Pop-Up -->
@@ -2908,7 +2918,7 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 
 
 <footer>
-  FizzMC © 2026— All rights reserved. Website made by Hyper Dev Zya_TheDevil. Founder of FizzMC: GamerFine Owner: Xrealzox
+  FizzMC © 2026— All rights reserved. Website made by Dev+ Zya_TheDevil. Founder of FizzMC: GamerFine Owner: Axolotlz
 </footer>
 
 <script>
