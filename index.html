@@ -3329,5 +3329,40 @@ $('lgX').onclick=()=>dlg.close();
 box.tabIndex=0;box.setAttribute('role','button');box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();login()}};
 })();
 </script>
+<style>
+#navbar #menuBtn{display:none!important}
+@media (max-width:768px){
+body{margin-left:0!important}
+#sideNav.sidenav{width:min(270px,82vw)!important;transform:translateX(-105%)!important;visibility:hidden;transition:transform .35s,visibility .35s}
+#sideNav.sidenav.open{transform:none!important;visibility:visible}
+.nav-backdrop{display:block}
+#navbar #menuBtn{display:flex!important;flex:none}
+.navbar{padding-left:12px!important;padding-right:12px!important;justify-content:flex-start!important}
+.navbar-actions{margin-left:auto;flex-wrap:nowrap!important}
+#datetime{display:none}
+.section-inner{padding-left:14px!important;padding-right:14px!important}
+.hero{padding-left:10px!important;padding-right:10px!important}
+.hero h1{font-size:clamp(3rem,17vw,5rem)!important}
+.hero-actions .btn{flex:1 1 100%}
+.srv{padding:14px}
+.srv-row{grid-template-columns:1fr auto!important}
+.srv-row>span{grid-column:1/-1}
+.staff-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
+.staff-card{width:auto!important;min-width:0}
+.features .cards,.shop#ranks .features .cards.rank-cards{grid-template-columns:minmax(0,1fr)!important}
+.features .cards .card{grid-column:auto!important;width:auto!important}
+.shop#ranks .features,.shop#ranks .features .section-inner{padding-left:0!important;padding-right:0!important}
+}
+</style>
+<script>
+(()=>{const nav=document.getElementById('sideNav'),bg=document.getElementById('navBackdrop'),b=document.createElement('button');
+b.id='menuBtn';b.type='button';b.className='nav-toggle';b.setAttribute('aria-label','Menu');b.innerHTML='<span></span><span></span><span></span>';
+document.getElementById('navbar').prepend(b);
+const set=o=>{nav.classList.toggle('open',o);bg.classList.toggle('is-open',o);b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o);document.body.classList.toggle('nav-open',o)};
+b.onclick=()=>set(!nav.classList.contains('open'));
+bg.addEventListener('click',()=>set(false));nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>{if(innerWidth>768)set(false)});
+})();
+</script>
 </body>
 </html>
