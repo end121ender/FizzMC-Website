@@ -2316,6 +2316,11 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 .shulker-box .bottle{display:block;width:100%;height:100%;overflow:visible;transition:rotate .3s}
 .card:hover .bottle{rotate:-8deg}
 </style>
+<link rel="icon" href="logo.png">
+<style>
+.has-logo{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;overflow:hidden}
+.has-logo img{width:100%!important;height:100%!important;object-fit:contain;display:block}
+</style>
 </head>
 
 <body>
@@ -2337,7 +2342,7 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 
 <nav class="sidenav" id="sideNav" aria-label="Site">
   <div class="sidenav-brand">
-    <span class="fizz-brand-mark" aria-hidden="true">F</span>
+    <span class="fizz-brand-mark" aria-hidden="true">F<img src="logo.png" alt="" onload="this.parentNode.replaceChildren(this);this.parentNode.classList.add('has-logo')" onerror="this.remove()" style="width:0;height:0"></span>
     <div><strong>FizzMC</strong><small>Survival reimagined</small></div>
   </div>
   <div class="sidenav-label">Navigate</div>
@@ -2356,7 +2361,7 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 <div class="navbar" id="navbar">
 <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="nav-center">
-    <span class="topbar-brand-mark" aria-hidden="true">F</span>
+    <span class="topbar-brand-mark" aria-hidden="true">F<img src="logo.png" alt="" onload="this.parentNode.replaceChildren(this);this.parentNode.classList.add('has-logo')" onerror="this.remove()" style="width:0;height:0"></span>
     <span>FizzMC</span>
   </div>
   <div class="navbar-actions">
