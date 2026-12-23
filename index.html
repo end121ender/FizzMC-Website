@@ -3356,5 +3356,21 @@ body{margin-left:0!important}
 }
 </style>
 
+<style>
+#sideX{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;border:1px solid var(--glass-border);background:#0d2438;color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+#sideNav .sidenav-brand{padding-right:34px}
+@media (min-width:769px){
+body.side-closed{margin-left:0!important}
+body.side-closed #sideNav.sidenav{transform:translateX(-110%)!important;visibility:hidden}
+body.side-closed #navbar #navToggle{display:flex!important;flex:none}
+}
+</style>
+<script>
+(()=>{const nav=document.getElementById('sideNav'),open=document.getElementById('navToggle'),x=document.createElement('button'),wide=matchMedia('(min-width:769px)');
+x.id='sideX';x.type='button';x.textContent='×';x.setAttribute('aria-label','Close sidebar');nav.prepend(x);
+x.onclick=()=>{if(wide.matches)document.body.classList.add('side-closed');else setMenuOpen(false);open.focus({preventScroll:true})};
+open.addEventListener('click',e=>{if(wide.matches){e.stopImmediatePropagation();document.body.classList.remove('side-closed')}},true);
+})();
+</script>
 </body>
 </html>
