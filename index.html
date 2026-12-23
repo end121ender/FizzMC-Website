@@ -1322,65 +1322,272 @@ footer {
   }
 }
 
+/* ===================================================
+   STAFF ELITE CARDS — UNIFIED PREMIUM GLOWING DESIGN
+   =================================================== */
 .staff-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px;
   margin-top: 20px;
 }
 
+@media (max-width: 1100px) {
+  .staff-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .staff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 420px) {
+  .staff-grid { grid-template-columns: 1fr; }
+}
+
 .staff-card {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
   border-radius: 18px;
-  padding: 22px;
+  padding: 24px 14px 20px;
+  min-width: 0;
   text-align: center;
-  transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s, border-color 0.3s;
+}
+
+.staff-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 3px;
 }
 
 .staff-card h3 {
-  margin-bottom: 10px;
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
 }
 
 .staff-card p {
   margin: 4px 0;
-  font-weight: 500;
+  font-size: 1.08rem;
+  font-weight: 700;
 }
 
-@media (hover:hover) {
+.staff-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
   .staff-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
   }
 }
 
-.founder h3 {
-  background: linear-gradient(90deg, #ff8000, #ffd700);
+/* 1. Founder (GamerFine) — Gold/Amber theme */
+.staff-card.founder {
+  background:
+    radial-gradient(ellipse at top, rgba(255, 170, 0, 0.22), transparent 68%),
+    linear-gradient(145deg, rgba(48, 30, 6, 0.96), rgba(16, 10, 4, 0.94));
+  border: 1px solid rgba(255, 190, 40, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 120, 0.14),
+              0 0 22px rgba(255, 170, 0, 0.10);
+}
+.staff-card.founder::before {
+  background: linear-gradient(90deg, transparent, #ffaa00, #ffe066, #ffaa00, transparent);
+  box-shadow: 0 0 18px rgba(255, 170, 0, 0.75);
+}
+.staff-card.founder h3 {
+  background: linear-gradient(90deg, #ffaa00, #ffd700, #fff0a6);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 12px rgba(255, 128, 0, 0.4);
+  filter: drop-shadow(0 0 10px rgba(255, 170, 0, 0.35));
+}
+.staff-card.founder p {
+  color: #fff4dc;
+}
+.staff-card.founder .staff-badge {
+  border: 1px solid rgba(255, 190, 40, 0.42);
+  background: rgba(255, 170, 0, 0.12);
+  color: #ffd366;
+}
+@media (hover: hover) {
+  .staff-card.founder:hover {
+    border-color: #ffd700;
+    box-shadow: inset 0 1px 0 rgba(255, 220, 120, 0.18),
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 170, 0, 0.24);
+  }
 }
 
-.owner h3 {
-  background: linear-gradient(90deg, #ff2a2a, #ff6a00);
+/* 2. Owner (Xrealzox) — Fiery Orange-Red theme */
+.staff-card.owner {
+  background:
+    radial-gradient(ellipse at top, rgba(255, 84, 60, 0.22), transparent 68%),
+    linear-gradient(145deg, rgba(48, 16, 8, 0.96), rgba(16, 6, 4, 0.94));
+  border: 1px solid rgba(255, 100, 50, 0.60);
+  box-shadow: inset 0 1px 0 rgba(255, 150, 110, 0.14),
+              0 0 22px rgba(255, 84, 60, 0.10);
+}
+.staff-card.owner::before {
+  background: linear-gradient(90deg, transparent, #ff543c, #ff9966, #ff543c, transparent);
+  box-shadow: 0 0 18px rgba(255, 84, 60, 0.75);
+}
+.staff-card.owner h3 {
+  background: linear-gradient(90deg, #ff6a00, #ff543c, #ffb08a);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 12px rgba(255, 80, 0, 0.4);
+  filter: drop-shadow(0 0 10px rgba(255, 90, 40, 0.35));
+}
+.staff-card.owner p {
+  color: #ffeae6;
+}
+.staff-card.owner .staff-badge {
+  border: 1px solid rgba(255, 106, 50, 0.42);
+  background: rgba(255, 84, 60, 0.12);
+  color: #ff9c82;
+}
+@media (hover: hover) {
+  .staff-card.owner:hover {
+    border-color: #ff6a00;
+    box-shadow: inset 0 1px 0 rgba(255, 150, 110, 0.18),
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 84, 60, 0.24);
+  }
 }
 
-.dev h3 {
-  background: linear-gradient(90deg, #a855f7, #00eaff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 12px rgba(255, 80, 0, 0.4);
+/* 3. Dictator (Karan) — Crimson/Blood Red theme */
+.staff-card.dictator {
+  background:
+    radial-gradient(ellipse at top, rgba(255, 30, 30, 0.24), transparent 68%),
+    linear-gradient(145deg, rgba(44, 5, 10, 0.96), rgba(14, 3, 6, 0.94));
+  border: 1px solid rgba(220, 20, 40, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 100, 110, 0.12),
+              0 0 22px rgba(212, 0, 26, 0.12);
 }
-.dictator h3 {
-  background: linear-gradient(90deg, #ff1e1e, #b30000);
+.staff-card.dictator::before {
+  background: linear-gradient(90deg, transparent, #d4001a, #ff4d4d, #d4001a, transparent);
+  box-shadow: 0 0 18px rgba(255, 30, 30, 0.78);
+}
+.staff-card.dictator h3 {
+  background: linear-gradient(90deg, #ff1e1e, #d4001a, #ff8585);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 12px rgba(255, 80, 0, 0.4);
+  filter: drop-shadow(0 0 10px rgba(255, 30, 30, 0.4));
+}
+.staff-card.dictator p {
+  color: #ffe4e4;
+}
+.staff-card.dictator .staff-badge {
+  border: 1px solid rgba(255, 45, 55, 0.42);
+  background: rgba(212, 0, 26, 0.14);
+  color: #ff7a7a;
+}
+@media (hover: hover) {
+  .staff-card.dictator:hover {
+    border-color: #ff1e1e;
+    box-shadow: inset 0 1px 0 rgba(255, 100, 110, 0.18),
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 30, 30, 0.26);
+  }
+}
+
+/* 4. Hyper-Dev (Zya_TheDevil) — Purple/Cyan theme */
+.staff-card.dev {
+  background:
+    radial-gradient(ellipse at top, rgba(168, 85, 247, 0.24), transparent 68%),
+    linear-gradient(145deg, rgba(28, 12, 52, 0.96), rgba(8, 14, 28, 0.94));
+  border: 1px solid rgba(168, 85, 247, 0.58);
+  box-shadow: inset 0 1px 0 rgba(190, 140, 255, 0.14),
+              0 0 22px rgba(168, 85, 247, 0.12);
+}
+.staff-card.dev::before {
+  background: linear-gradient(90deg, transparent, #a855f7, #00eaff, #a855f7, transparent);
+  box-shadow: 0 0 18px rgba(0, 234, 255, 0.7);
+}
+.staff-card.dev h3 {
+  background: linear-gradient(90deg, #a855f7, #c084fc, #00eaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.38));
+}
+.staff-card.dev p {
+  color: #efe8ff;
+}
+.staff-card.dev .staff-badge {
+  border: 1px solid rgba(0, 234, 255, 0.36);
+  background: rgba(168, 85, 247, 0.14);
+  color: #9deeff;
+}
+@media (hover: hover) {
+  .staff-card.dev:hover {
+    border-color: #00eaff;
+    box-shadow: inset 0 1px 0 rgba(190, 140, 255, 0.18),
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(168, 85, 247, 0.28);
+  }
+}
+
+/* 5. Manager (Lost) — Premium red Manager card */
+.staff-card.manager {
+  background:
+    radial-gradient(ellipse at top, rgba(255, 35, 55, 0.22), transparent 68%),
+    linear-gradient(145deg, rgba(48, 7, 15, 0.96), rgba(15, 5, 12, 0.94));
+  border: 1px solid rgba(255, 45, 65, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 120, 130, 0.12),
+              0 0 22px rgba(255, 20, 45, 0.10);
+}
+.staff-card.manager::before {
+  background: linear-gradient(90deg, transparent, #ff243f, #ff6678, #ff243f, transparent);
+  box-shadow: 0 0 18px rgba(255, 36, 63, 0.75);
+}
+.staff-card.manager h3 {
+  background: linear-gradient(90deg, #ff5268, #ff172f, #ff9aa6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 30, 55, 0.35));
+}
+.staff-card.manager p {
+  color: #ffe4e8;
+}
+.staff-card.manager .staff-badge,
+.manager-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 65, 85, 0.38);
+  border-radius: 999px;
+  background: rgba(255, 25, 50, 0.12);
+  color: #ff8291;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .staff-card.manager:hover {
+    border-color: #ff3c55;
+    box-shadow: inset 0 1px 0 rgba(255, 120, 130, 0.16),
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 20, 45, 0.22);
+  }
 }
 
 .feature-card {
@@ -1760,26 +1967,31 @@ footer {
       <div class="staff-card founder">
         <h3>🏛 Founder</h3>
         <p>GamerFine</p>
+        <span class="staff-badge">STAFF • FOUNDER</span>
       </div>
 
       <div class="staff-card owner">
         <h3>👑 Owner</h3>
         <p>Xrealzox</p>
+        <span class="staff-badge">STAFF • OWNER</span>
       </div>
 
       <div class="staff-card dictator">
         <h3>🔥 Dictator</h3>
         <p>Karan</p>
+        <span class="staff-badge">STAFF • DICTATOR</span>
       </div>
 
       <div class="staff-card dev">
         <h3>⚙ Hyper-Dev</h3>
         <p>Zya_TheDevil</p>
+        <span class="staff-badge">STAFF • DEVELOPMENT</span>
       </div>
     
-      <div class="staff-card dev">
-        <h3>⚙ Manager</h3>
+      <div class="staff-card manager">
+        <h3>🛡 Manager</h3>
         <p>Lost</p>
+        <span class="staff-badge manager-badge">STAFF • MANAGEMENT</span>
       </div>
       
     </div>
