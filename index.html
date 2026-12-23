@@ -7,7 +7,7 @@
 <title>FizzMC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -137,7 +137,7 @@ html {
 
 body {
   margin: 0;
-  margin-left: 220px;
+  margin-left: 250px;
   font-family: "Outfit", Arial, sans-serif;
   color: var(--text);
   text-align: center;
@@ -222,61 +222,178 @@ body::after {
 .sidenav {
   height: 100%;
   height: 100dvh;
-  width: 220px;
+  width: 250px;
   position: fixed;
   top: 0;
   left: 0;
-  background: rgba(6, 10, 18, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  padding: calc(72px + var(--safe-top)) 0 calc(24px + var(--safe-bottom));
-  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(0, 234, 255, .13), transparent 34%),
+    linear-gradient(165deg, rgba(7, 20, 34, .97), rgba(3, 8, 19, .97) 72%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  padding: calc(26px + var(--safe-top)) 15px calc(22px + var(--safe-bottom));
+  border-right: 1px solid rgba(0, 234, 255, .25);
   z-index: 100;
-  box-shadow: 8px 0 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 12px 0 45px rgba(0, 0, 0, .38), inset -1px 0 rgba(255,255,255,.025);
+  overflow-y: auto;
   transition: transform var(--dur-slow) var(--ease-smooth), box-shadow var(--dur-slow) var(--ease-smooth);
 }
 
+.sidenav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--mint), transparent);
+  box-shadow: 0 0 18px rgba(0, 234, 255, .7);
+}
+
+.sidenav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px 22px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 234, 255, .14);
+  text-align: left;
+}
+
+.sidenav-brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 15px;
+  padding: 5px;
+  background: linear-gradient(145deg, rgba(0,234,255,.16), rgba(0,255,204,.05));
+  border: 1px solid rgba(0,234,255,.35);
+  box-shadow: 0 0 24px rgba(0,234,255,.13);
+}
+
+.sidenav-brand strong {
+  display: block;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.sidenav-brand small {
+  display: block;
+  margin-top: 3px;
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.sidenav-label {
+  padding: 5px 12px 2px;
+  color: rgba(190, 220, 240, .42);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
 .sidenav a {
-  padding: 16px 24px;
   min-height: 48px;
   display: flex;
   align-items: center;
+  gap: 13px;
+  padding: 0 13px;
   text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(220, 238, 250, .68);
   text-align: left;
   position: relative;
-  transition: color var(--dur-fast) var(--ease-smooth), background var(--dur-fast) var(--ease-smooth), padding-left var(--dur-med) var(--ease-smooth);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: rgba(255,255,255,.018);
+  transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 
-.sidenav a::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 3px;
-  height: 0;
-  margin-top: 0;
-  background: linear-gradient(180deg, var(--mint), var(--cyan));
-  border-radius: 0 4px 4px 0;
-  transition: height var(--dur-med) var(--ease-smooth), margin-top var(--dur-med) var(--ease-smooth);
+.sidenav a .nav-icon {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 29px;
+  border-radius: 9px;
+  color: rgba(0,234,255,.78);
+  background: rgba(0,234,255,.075);
+  font-size: 14px;
+  transition: background .25s ease, color .25s ease, box-shadow .25s ease;
 }
 
 .sidenav a:hover,
-.sidenav a:focus-visible {
-  color: var(--cyan);
-  background: rgba(0, 234, 255, 0.06);
-  padding-left: 28px;
+.sidenav a:focus-visible,
+.sidenav a.active {
+  color: #f2fcff;
+  background: linear-gradient(100deg, rgba(0,234,255,.13), rgba(0,255,204,.045));
+  border-color: rgba(0,234,255,.2);
+  transform: translateX(3px);
+  box-shadow: inset 0 0 20px rgba(0,234,255,.035), 0 5px 18px rgba(0,0,0,.12);
   outline: none;
 }
 
-.sidenav a:hover::before,
-.sidenav a:focus-visible::before {
-  height: 60%;
-  margin-top: -30%;
+.sidenav a:hover .nav-icon,
+.sidenav a:focus-visible .nav-icon,
+.sidenav a.active .nav-icon {
+  color: #00131c;
+  background: linear-gradient(135deg, var(--mint), var(--cyan));
+  box-shadow: 0 0 17px rgba(0,234,255,.25);
 }
 
+.sidenav a.active::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+}
+
+.sidenav-bottom {
+  margin-top: auto;
+  padding: 15px 13px 3px;
+  border-top: 1px solid rgba(0,234,255,.13);
+  text-align: left;
+}
+
+.sidenav-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(220,238,250,.58);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sidenav-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ffad;
+  box-shadow: 0 0 10px rgba(0,255,173,.8);
+}
+
+.sidenav-bottom span {
+  display: block;
+  margin-top: 8px;
+  color: rgba(220,238,250,.3);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
 
 .nav-toggle {
   display: none;
@@ -681,47 +798,50 @@ body::after {
 }
 
 @keyframes float-bubble {
-  0% {
-    bottom: -10px;
-    opacity: 0;
-    transform: translateX(0) scale(1);
-  }
-  10% {
-    opacity: 0.8;
-  }
-  90% {
-    opacity: 0.8;
-  }
-  100% {
-    bottom: 110vh;
-    opacity: 0;
-    transform: translateX(var(--tx)) scale(0.3);
-  }
+  0% { transform: translate3d(0, 12vh, 0) scale(.72); opacity: 0; }
+  12% { opacity: var(--bubble-opacity, .34); }
+  82% { opacity: var(--bubble-opacity, .34); }
+  100% { transform: translate3d(var(--drift, 28px), -115vh, 0) scale(1.08); opacity: 0; }
 }
 
-.bubble {
+.background-bubbles {
   position: fixed;
-  bottom: -10px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(0, 234, 255, 0.4), rgba(0, 102, 255, 0.2));
-  border: 1px solid rgba(0, 234, 255, 0.3);
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
   pointer-events: none;
-  z-index: -1;
-  box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.2), 0 0 8px rgba(0, 234, 255, 0.15);
+  contain: strict;
 }
 
-.bubble:nth-child(1) { --tx: 10vw; left: 8%; animation: float-bubble 8s ease-in infinite; }
-.bubble:nth-child(2) { --tx: -15vw; left: 18%; animation: float-bubble 10s ease-in infinite 2s; }
-.bubble:nth-child(3) { --tx: 20vw; left: 28%; animation: float-bubble 12s ease-in infinite 4s; width: 28px; height: 28px; }
-.bubble:nth-child(4) { --tx: -12vw; left: 38%; animation: float-bubble 9s ease-in infinite 1s; width: 16px; height: 16px; }
-.bubble:nth-child(5) { --tx: 18vw; left: 48%; animation: float-bubble 11s ease-in infinite 3s; }
-.bubble:nth-child(6) { --tx: -8vw; left: 58%; animation: float-bubble 13s ease-in infinite 5s; width: 24px; height: 24px; }
-.bubble:nth-child(7) { --tx: 14vw; left: 68%; animation: float-bubble 9.5s ease-in infinite 2.5s; }
-.bubble:nth-child(8) { --tx: -18vw; left: 78%; animation: float-bubble 10.5s ease-in infinite 1.5s; width: 22px; height: 22px; }
-.bubble:nth-child(9) { --tx: 12vw; left: 88%; animation: float-bubble 12.5s ease-in infinite 4.5s; }
+.background-bubbles .bubble {
+  position: absolute;
+  bottom: -100px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  opacity: 0;
+  border: 1px solid rgba(119, 239, 255, .35);
+  background:
+    radial-gradient(circle at 28% 25%, rgba(255,255,255,.62) 0 3%, transparent 13%),
+    radial-gradient(circle at 35% 30%, rgba(0,234,255,.13), rgba(0,102,255,.035) 58%, rgba(0,255,204,.08));
+  box-shadow: inset -5px -7px 13px rgba(0, 90, 150, .09), inset 3px 3px 8px rgba(255,255,255,.08), 0 0 16px rgba(0,234,255,.07);
+  animation: float-bubble var(--duration) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
 
+
+.sidenav, .navbar, .modal, #loader, #tooltip, .nav-backdrop, .axolotl-container {
+  position: fixed;
+}
+
+.navbar, .hero, .features, .carousel-wrap, .socials, .shop, footer {
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-bubbles .bubble { animation: none; display: none; }
+}
 @keyframes float-axolotl {
   0%, 100% { transform: translateY(0) translateX(0) rotateZ(0deg); }
   25% { transform: translateY(-12px) translateX(4px) rotateZ(-2deg); }
@@ -1384,9 +1504,13 @@ footer {
   border-radius: 999px;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.10em;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 @media (hover: hover) {
@@ -1794,24 +1918,411 @@ footer {
     transform: rotateX(-70deg) translateY(-3px);
   }
 }
+
+
+/* FizzMC 2.0 — premium visual refresh */
+:root {
+  --cyan: #66f4ff;
+  --mint: #72ffd9;
+  --glass: rgba(8, 20, 38, .72);
+  --glass-border: rgba(110, 230, 255, .18);
+  --radius: 22px;
+}
+html { scroll-padding-top: 90px; }
+body { background-color: #020916; }
+body::before {
+  background:
+    radial-gradient(ellipse 75% 42% at 50% -8%, rgba(0, 115, 255, .28), transparent 68%),
+    radial-gradient(ellipse 38% 30% at 95% 35%, rgba(0, 234, 255, .08), transparent 70%),
+    radial-gradient(ellipse 42% 34% at 0% 78%, rgba(0, 255, 204, .07), transparent 70%),
+    linear-gradient(180deg, #020916 0%, #06162b 48%, #020711 100%);
+}
+.navbar { padding: calc(14px + var(--safe-top)) clamp(16px, 4vw, 36px) 14px; }
+.nav-center { letter-spacing: -.035em; }
+#loginBox { cursor: pointer; background: rgba(255,255,255,.035); }
+.hero { padding: clamp(90px, 15vh, 160px) 24px clamp(90px, 12vh, 135px); }
+.hero .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid rgba(114,255,217,.2); background: rgba(114,255,217,.06); border-radius: 999px; }
+.hero .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px var(--mint); }
+.hero h1 { font-size: clamp(3.6rem, 11vw, 7rem); letter-spacing: -.075em; margin: 22px 0; }
+.hero > .section-inner > p { max-width: 620px; line-height: 1.75; }
+.hero-actions { gap: 14px; }
+.btn { min-height: 52px; padding: 15px 28px; border-radius: 14px; font-weight: 700; }
+.btn-primary { background: linear-gradient(120deg, #67ffd9, #54dfff); box-shadow: 0 10px 34px rgba(0,234,255,.22); }
+.features, .socials, .shop { padding-top: clamp(64px, 9vw, 110px); padding-bottom: clamp(64px, 9vw, 110px); }
+.section-title { margin-bottom: 20px; }
+.section-desc { line-height: 1.8; }
+.features .cards { gap: 18px; }
+.features .card { border-radius: 20px; background: linear-gradient(145deg, rgba(17,35,60,.86), rgba(4,12,24,.9)); border-color: rgba(112,226,255,.16); box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+.features .card:hover { border-color: rgba(102,244,255,.55); box-shadow: 0 22px 55px rgba(0,0,0,.3), 0 0 28px rgba(0,234,255,.09); }
+.feature-card { min-height: 250px; }
+.feature-card-img { border-radius: 14px; }
+.carousel { border-radius: 26px; border-color: rgba(102,244,255,.22); }
+.caption { background: radial-gradient(ellipse at top right, rgba(0,234,255,.1), transparent 60%), linear-gradient(145deg,#101d30,#070d19); line-height: 1.35; }
+.carousel-dots button { min-width: 44px; }
+.social-icons a { border-radius: 18px; background: rgba(10,25,45,.8); }
+.staff-grid { gap: 16px; }
+.staff-card { min-height: 176px; padding: 26px 16px 22px; backdrop-filter: blur(12px); }
+.staff-card h3 { font-size: 1.02rem; }
+.staff-card p { overflow-wrap: anywhere; }
+.staff-badge { max-width: 100%; white-space: normal; line-height: 1.45; overflow-wrap: anywhere; }
+.shop .features .cards.rank-cards { gap: 18px; }
+.shop#ranks .features .card { min-height: 360px; }
+.shop#ranks .features .card h3 { font-size: 1.35rem; }
+.card-actions .btn { border-radius: 12px; }
+.modal { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.modal-dialog { border-radius: 26px; border-color: rgba(102,244,255,.3); }
+.play-menu-row { padding: 13px 15px; }
+.play-menu-row span { overflow-wrap: anywhere; }
+footer { line-height: 1.8; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+@media (max-width: 1024px) {
+  .hero { padding-left: 20px; padding-right: 20px; }
+  .features .cards { gap: 14px; }
+  .staff-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .navbar { background: rgba(3,9,19,.88); }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(3.2rem, 18vw, 5rem); }
+  .hero > .section-inner > p { font-size: 1rem; }
+  .hero-actions { gap: 10px; }
+  .btn { border-radius: 13px; }
+  .features .card { padding: 18px; min-height: 230px; }
+  .staff-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .staff-card { min-height: 158px; padding: 20px 10px; border-radius: 16px; }
+  .staff-card h3 { font-size: .92rem; }
+  .staff-card p { font-size: 1rem; }
+  .staff-badge { font-size: 9px; letter-spacing: .1em; padding: 5px 8px; }
+  .modal { padding: 14px; }
+  .modal-dialog { padding: 24px 18px; }
+}
+@media (max-width: 360px) {
+  .staff-grid { grid-template-columns: 1fr; }
+  .staff-card { min-height: 145px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-glow { animation: none; }
+}
+
+
+
+/* Fizz bubble sections + clearer heading/content separation */
+:root {
+  --bubble-bg: linear-gradient(145deg, rgba(10, 31, 55, .82), rgba(3, 13, 27, .88));
+  --bubble-border: rgba(102, 244, 255, .22);
+  --bubble-glow: 0 22px 65px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+
+/* Each major content area gets its own soft, rounded Fizz bubble. */
+.hero,
+.features,
+.carousel-wrap,
+.socials,
+.shop {
+  position: relative;
+  width: min( calc(100% - clamp(28px, 6vw, 88px)), 1440px );
+  margin: clamp(22px, 3.5vw, 42px) auto;
+  padding: clamp(38px, 5vw, 68px) clamp(16px, 2.5vw, 30px);
+  border: 1px solid var(--bubble-border);
+  border-radius: clamp(24px, 3vw, 38px);
+  background: var(--bubble-bg);
+  box-shadow: var(--bubble-glow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.hero {
+  margin-top: clamp(28px, 4vw, 52px);
+  padding-top: clamp(76px, 10vw, 130px);
+  padding-bottom: clamp(76px, 10vw, 130px);
+}
+
+/* Heading underline and breathing room before each section's content. */
+.section-title {
+  display: table;
+  max-width: 100%;
+  margin: 0 auto 34px;
+  padding-bottom: 19px;
+  position: relative;
+}
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: clamp(76px, 12vw, 128px);
+  height: 3px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--mint) 18%, var(--cyan) 82%, transparent);
+  box-shadow: 0 0 16px rgba(102, 244, 255, .38);
+}
+
+.section-desc { margin-top: 0; margin-bottom: 42px; }
+.section-inner > .section-title + .section-desc { margin-top: 0; }
+.section-inner > .section-title + .cards,
+.section-inner > .section-title + .staff-grid,
+.section-inner > .section-title + .social-icons { margin-top: 8px; }
+
+/* Keep the spotlight media comfortably separated from its heading. */
+.carousel-wrap > .section-inner:first-child { margin-bottom: 34px; }
+.carousel-wrap .carousel { margin-top: 0; }
+.carousel-wrap .youtube-container { margin-top: 42px; }
+
+/* Avoid oversized outer bubbles on narrow screens. */
+@media (max-width: 700px) {
+  .hero, .features, .carousel-wrap, .socials, .shop {
+    width: calc(100% - 24px);
+    margin: 18px auto;
+    padding: 38px 14px;
+    border-radius: 24px;
+  }
+  .hero { padding-top: 76px; padding-bottom: 76px; }
+  .section-title { margin-bottom: 28px; padding-bottom: 16px; }
+  .section-desc { margin-bottom: 30px; }
+  .carousel-wrap > .section-inner:first-child { margin-bottom: 26px; }
+}
+
+
+
+/* FIZZMC LAYOUT: FIXED LEFT SIDEBAR + TOP UTILITY NAVBAR */
+:root { --fizz-sidebar-width: 248px; }
+
+body {
+  margin-left: var(--fizz-sidebar-width) !important;
+  margin-top: 0 !important;
+  width: auto !important;
+}
+
+#sideNav.sidenav {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  width: var(--fizz-sidebar-width) !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  transform: none !important;
+  display: flex !important;
+  z-index: 1000 !important;
+  padding-top: calc(24px + var(--safe-top)) !important;
+  overflow-y: auto !important;
+  border-radius: 0 22px 22px 0;
+}
+
+/* The top bar is separate from the left navigation and remains visible on scroll. */
+#navbar.navbar {
+  display: flex !important;
+  position: sticky !important;
+  top: 0 !important;
+  width: 100% !important;
+  min-height: 66px;
+  margin: 0 !important;
+  z-index: 900 !important;
+  border-radius: 0 0 16px 16px;
+  padding: 10px clamp(16px, 3vw, 34px) !important;
+}
+#navbar .nav-toggle { display: none !important; }
+#navbar .nav-center { justify-content: flex-start; }
+#navbar .navbar-actions { flex-basis: auto; width: auto; padding-top: 0; }
+#navBackdrop, .nav-backdrop { display: none !important; }
+
+.fizz-brand-mark, .topbar-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #00131b;
+  font-weight: 900;
+  font-family: "Outfit", Arial, sans-serif;
+  background: linear-gradient(135deg, var(--mint), var(--cyan));
+  box-shadow: 0 0 22px rgba(0,234,255,.2), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.fizz-brand-mark { width: 46px; height: 46px; border-radius: 15px; font-size: 27px; }
+.topbar-brand-mark { width: 34px; height: 34px; border-radius: 11px; font-size: 20px; }
+
+/* Tighter spacing, while keeping each bubble visually distinct. */
+.hero, .features, .carousel-wrap, .socials, .shop {
+  margin: 14px auto !important;
+  padding: 34px clamp(16px, 2.5vw, 30px) !important;
+}
+.hero {
+  margin-top: 14px !important;
+  padding-top: 58px !important;
+  padding-bottom: 58px !important;
+}
+.section-title { margin-bottom: 22px !important; padding-bottom: 14px !important; }
+.section-desc { margin-bottom: 26px !important; }
+.carousel-wrap > .section-inner:first-child { margin-bottom: 20px !important; }
+.carousel-wrap .youtube-container { margin-top: 26px !important; }
+.hero, .features, .carousel-wrap, .socials, .shop, footer { scroll-margin-top: 82px; }
+
+/* Hide the old floating mascot image only; bubble background remains active. */
+.axolotl-container { display: none !important; }
+
+@media (max-width: 700px) {
+  :root { --fizz-sidebar-width: 190px; }
+  body { margin-left: var(--fizz-sidebar-width) !important; }
+  #sideNav.sidenav {
+    width: var(--fizz-sidebar-width) !important;
+    padding: 18px 10px !important;
+    gap: 7px !important;
+  }
+  .sidenav-brand { gap: 8px; padding: 4px 4px 16px; }
+  .fizz-brand-mark { width: 38px; height: 38px; font-size: 23px; }
+  .sidenav-brand strong { font-size: 16px; }
+  .sidenav a { min-height: 43px; gap: 8px; padding: 0 8px; font-size: 12px; }
+  .sidenav a .nav-icon { width: 25px; height: 25px; flex-basis: 25px; }
+  .sidenav-label { padding-left: 8px; }
+  #navbar.navbar { min-height: 58px; padding: 8px 14px !important; }
+  #navbar .nav-center { font-size: 17px; }
+  #navbar .navbar-actions { gap: 8px; }
+  #loginBox, #datetime { font-size: 11px; }
+  .hero, .features, .carousel-wrap, .socials, .shop {
+    margin: 10px auto !important;
+    padding: 26px 14px !important;
+  }
+  .hero { padding-top: 44px !important; padding-bottom: 44px !important; }
+}
+@media (max-width: 380px) {
+  :root { --fizz-sidebar-width: 164px; }
+  .sidenav-brand small { font-size: 7px; }
+  .sidenav a { font-size: 11px; }
+}
+
+/* FIX: overlays must never occupy document space between page sections. */
+#playModal.modal,
+.modal {
+  position: fixed !important;
+  inset: 0 !important;
+}
+#loader,
+#tooltip {
+  position: fixed !important;
+}
+
+/* The hero and the next bubble should sit close together. */
+.hero {
+  margin-bottom: 12px !important;
+}
+.features {
+  margin-top: 12px !important;
+}
+
+
+/* Animated bubbles sit above the page backdrop, behind all interactive content. */
+#backgroundBubbles { z-index: 1 !important; }
+#navbar, #sideNav, .hero, .features, .carousel-wrap, .socials, .shop, footer,
+.modal, #loader, #tooltip {
+  position: relative;
+  z-index: 2;
+}
+#navbar { position: sticky !important; z-index: 50 !important; }
+#sideNav { position: fixed !important; z-index: 1000 !important; }
+.modal { position: fixed !important; z-index: 2000 !important; }
+#loader, #tooltip { position: fixed !important; z-index: 2100 !important; }
+
+/* Give the floating bubbles enough presence to be visible across the full page. */
+.background-bubbles .bubble {
+  border-color: rgba(119, 239, 255, .48);
+  box-shadow:
+    inset -5px -7px 13px rgba(0, 90, 150, .12),
+    inset 3px 3px 8px rgba(255,255,255,.12),
+    0 0 20px rgba(0,234,255,.12);
+}
+
+
+/* Reliable, visible Fizz bubble layer */
+#backgroundBubbles {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  contain: none !important;
+}
+#backgroundBubbles .bubble {
+  position: absolute !important;
+  display: block !important;
+  top: var(--top) !important;
+  left: var(--left) !important;
+  width: var(--size) !important;
+  height: var(--size) !important;
+  border: 1.5px solid rgba(115, 245, 255, .72) !important;
+  border-radius: 50% !important;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,.72), rgba(255,255,255,.08) 13%, transparent 28%),
+    radial-gradient(circle at 40% 40%, rgba(0,234,255,.20), rgba(0,234,255,.025) 70%) !important;
+  box-shadow: inset -5px -7px 12px rgba(0,160,220,.12), 0 0 18px rgba(0,234,255,.20) !important;
+  opacity: .48 !important;
+  animation: fizzBubbleRise var(--duration) linear var(--delay) infinite !important;
+  will-change: transform;
+}
+@keyframes fizzBubbleRise {
+  from { transform: translate3d(0, 0, 0) scale(.72); }
+  to { transform: translate3d(var(--drift), -145vh, 0) scale(1.12); }
+}
+/* Keep site content above the bubbles. */
+#navbar, #sideNav, main, .hero, .features, .carousel-wrap, .socials, .shop, footer,
+.modal, #loader, #tooltip {
+  position: relative;
+  z-index: 2;
+}
+#navbar { position: sticky !important; z-index: 50 !important; }
+#sideNav { position: fixed !important; z-index: 1000 !important; }
+.modal { position: fixed !important; z-index: 2000 !important; }
+#loader, #tooltip { position: fixed !important; z-index: 2100 !important; }
+
+</style>
+
+<style>
+/* ===== Enhancements: everything original stays, this only adds polish ===== */
+h1,h2,h3,.nav-center,.sidenav-brand strong{font-family:"Bricolage Grotesque","Outfit",sans-serif}
+.navbar{position:sticky}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--mint),var(--cyan),var(--blue-glow));z-index:10000}
+body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,234,255,.06) 1px,transparent 1px)}
+.background-bubbles .bubble{border-color:rgba(150,245,255,.5);box-shadow:inset -5px -7px 13px rgba(0,120,200,.18),inset 3px 3px 9px rgba(255,255,255,.16),0 0 18px rgba(0,234,255,.16)}
+.hero h1{font-size:clamp(3.5rem,12vw,8rem);background-size:220% 100%;background-image:linear-gradient(100deg,#fff,var(--mint),var(--cyan),var(--blue-glow),#fff);animation:flow 7s linear infinite alternate}
+@keyframes flow{to{background-position:100% 0}}
+.eyebrow{display:inline-block;padding:6px 14px;border:1px solid var(--glass-border);border-radius:99px;background:rgba(0,234,255,.07)}
+.ip-chip{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;min-height:48px;padding:10px 22px;font:600 1.05rem "Outfit",sans-serif;color:var(--text);background:var(--glass);border:1px dashed var(--cyan);border-radius:99px;cursor:pointer;box-shadow:0 0 28px rgba(0,234,255,.18)}
+.ip-chip span{color:var(--mint);font-size:.85rem}
+.features .card,.staff-card{position:relative;transition:translate .3s,box-shadow .3s,border-color .3s}
+.features .card::before,.staff-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--x,50%) var(--y,0%),rgba(0,234,255,.16),transparent 70%);opacity:0;transition:opacity .3s}
+@media (hover:hover){
+.features .card:hover,.staff-card:hover{translate:0 -6px;border-color:var(--cyan);box-shadow:0 18px 44px rgba(0,234,255,.18)}
+.features .card:hover::before,.staff-card:hover::before{opacity:1}
+.social-icons a:hover{filter:drop-shadow(0 0 14px var(--cyan))}
+}
+.carousel,.youtube-wrapper{border:1px solid var(--glass-border);box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 40px rgba(0,234,255,.1)}
+#loginBox{background:transparent;font-family:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}
+</style>
+<style>
+.srv{max-width:460px;margin:0 auto 24px;padding:16px 18px;text-align:left;background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;backdrop-filter:blur(10px)}
+.srv-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;font-size:1.05rem}
+#srvState.on{color:var(--mint)}#srvState.off{color:#ff7b8a}
+.srv-row{display:grid;grid-template-columns:8.5em 1fr auto;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--glass-border);font-size:14px}
+.srv-row>span{color:var(--text-muted)}.srv-row code{overflow-wrap:anywhere}
+.srv-row button{border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;background:var(--cyan);color:#001018}
+.shulker-box img.real{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+</style>
+<style>
+.shulker-box .bottle{display:block;width:100%;height:100%;overflow:visible;transition:rotate .3s}
+.card:hover .bottle{rotate:-8deg}
 </style>
 </head>
 
 <body>
 
-<div class="bubble"></div>
-<div class="bubble"></div>
-<div class="bubble"></div>
-<div class="bubble"></div>
-<div class="bubble"></div>
-<div class="bubble"></div>
-<div class="bubble"></div>
-<div class="bubble"></div>
-<div class="bubble"></div>
+<div class="background-bubbles" id="backgroundBubbles" aria-hidden="true"></div>
 
-<div class="axolotl-container">
-  <img src="axolotl.png" alt="Blue Minecraft Axolotl" style="width: 100%; height: 100%; object-fit: contain;">
-</div>
+
 
 <div id="loader">
   <div class="loader-orbit">
@@ -1825,21 +2336,27 @@ footer {
 <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
 <nav class="sidenav" id="sideNav" aria-label="Site">
-  <a href="#">Home</a>
-  <a href="#staff">Staff</a>
-  <a href="#ranks">Ranks</a>
-  <a href="#shop">Shop</a>
-  <a href="#socials">Socials</a>
-  <a href="https://discord.gg/zPNkMeRhwA">Discord</a>
+  <div class="sidenav-brand">
+    <span class="fizz-brand-mark" aria-hidden="true">F</span>
+    <div><strong>FizzMC</strong><small>Survival reimagined</small></div>
+  </div>
+  <div class="sidenav-label">Navigate</div>
+  <a href="#" class="active"><span class="nav-icon">⌂</span><span>Home</span></a>
+  <a href="#staff"><span class="nav-icon">♙</span><span>Staff team</span></a>
+  <a href="#ranks"><span class="nav-icon">✧</span><span>Ranks</span></a>
+  <a href="#shop"><span class="nav-icon">▣</span><span>Store</span></a>
+  <a href="#socials"><span class="nav-icon">◎</span><span>Community</span></a>
+  <div class="sidenav-bottom">
+    <div class="sidenav-status"><i></i> Server community</div>
+    <span>FIZZMC • PLAY YOUR WAY</span>
+  </div>
+  <a href="https://discord.gg/zPNkMeRhwA"><span class="nav-icon">◈</span><span>Join Discord</span></a>
 </nav>
 
 <div class="navbar" id="navbar">
-  <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sideNav">
-    <span></span><span></span><span></span>
-  </button>
   <div class="nav-center">
-    <img src="axolotl.png" class="server-img" alt="">
-    FizzMC
+    <span class="topbar-brand-mark" aria-hidden="true">F</span>
+    <span>FizzMC</span>
   </div>
   <div class="navbar-actions">
     <div id="loginBox" onclick="login()" style="cursor:pointer;">Login</div>
@@ -1853,7 +2370,15 @@ footer {
     <span class="eyebrow reveal">Survival reimagined</span>
     <h1 class="reveal reveal-delay-1">FizzMC</h1>
     <p class="reveal reveal-delay-2">Next-gen survival experience — events, economy, and a community that actually shows up.</p>
-    <div class="hero-actions reveal reveal-delay-3">
+    <div class="reveal reveal-delay-3" style="margin-bottom:22px"><button type="button" class="ip-chip" onclick="copyText('play.fizzmc.fun','Java IP copied!')">play.fizzmc.fun <span>Copy Java IP</span></button></div>
+<div class="srv reveal reveal-delay-3" aria-label="Server info">
+<div class="srv-top" aria-live="polite"><b id="srvState">Checking server…</b><span id="srvPlayers"></span></div>
+<div class="srv-row"><span>Java IP</span><code>play.fizzmc.fun</code><button type="button" onclick="copyText('play.fizzmc.fun','Java IP copied!')">Copy</button></div>
+<div class="srv-row"><span>Java port</span><code>25565</code><button type="button" onclick="copyText('25565','Java port copied!')">Copy</button></div>
+<div class="srv-row"><span>Bedrock address</span><code>play.fizzmc.fun</code><button type="button" onclick="copyText('play.fizzmc.fun','Bedrock address copied!')">Copy</button></div>
+<div class="srv-row"><span>Bedrock port</span><code>30036</code><button type="button" onclick="copyText('30036','Bedrock port copied!')">Copy</button></div>
+</div>
+<div class="hero-actions reveal reveal-delay-3">
       <button type="button" class="btn btn-primary" id="playNowBtn" onclick="openPlayModal()">Play now</button>
       <button type="button" class="btn" onclick="window.location.href='https://discord.gg/zPNkMeRhwA'">Discord</button>
       <button type="button" class="btn" onclick="scrollToShop()">Shop</button>
@@ -2419,19 +2944,53 @@ document.getElementById("playModal")?.addEventListener("click", (event) => {
   }
 });
 
-function copyText(text, msg) {
-  navigator.clipboard.writeText(text);
-  showCopied(msg || "Copied!");
+async function copyText(text, msg) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const ok = document.execCommand("copy");
+      field.remove();
+      if (!ok) throw new Error("Copy unavailable");
+    }
+    showCopied(msg || "Copied!");
+  } catch (_) {
+    showCopied("Copy failed — select the address manually");
+  }
 }
 
 function login() {
-  const u = prompt("Username:");
-  if (u) {
-    localStorage.setItem("user", u);
-    document.getElementById("loginBox").innerHTML =
-      `<img src="https://mc-heads.net/avatar/${u}" alt="" style="width:24px;height:24px;border-radius:4px;margin-right:5px;vertical-align:middle;"> ${u}`;
-  }
+  const u = prompt("Enter your Minecraft username:");
+  if (!u) return;
+  const clean = u.trim().replace(/[^a-zA-Z0-9_]/g, "").slice(0, 16);
+  if (!clean) return;
+  try { localStorage.setItem("user", clean); } catch (_) {}
+  renderLogin(clean);
 }
+
+function renderLogin(username) {
+  const box = document.getElementById("loginBox");
+  if (!box) return;
+  box.replaceChildren();
+  const avatar = document.createElement("img");
+  avatar.src = `https://mc-heads.net/avatar/${encodeURIComponent(username)}`;
+  avatar.alt = "";
+  avatar.loading = "lazy";
+  avatar.style.cssText = "width:24px;height:24px;border-radius:6px;margin-right:8px;vertical-align:middle";
+  const label = document.createTextNode(username);
+  box.append(avatar, label);
+}
+
+try {
+  const savedUser = localStorage.getItem("user");
+  if (savedUser && /^[a-zA-Z0-9_]{1,16}$/.test(savedUser)) renderLogin(savedUser);
+} catch (_) {}
 
 function showCopied(msg) {
   const t = document.getElementById("tooltip");
@@ -2606,6 +3165,8 @@ window.addEventListener("scroll", () => {
   navbar.classList.toggle("scrolled", window.scrollY > 24);
 }, { passive: true });
 
+// Bubble initializer moved to the end of the document.
+
 const sideNav = document.getElementById("sideNav");
 const navToggle = document.getElementById("navToggle");
 const navBackdrop = document.getElementById("navBackdrop");
@@ -2629,6 +3190,18 @@ navBackdrop.addEventListener("click", () => setMenuOpen(false));
 
 sideNav.querySelectorAll("a").forEach((a) => {
   a.addEventListener("click", () => setMenuOpen(false));
+});
+
+const sectionLinks = [...sideNav.querySelectorAll('a[href^="#"]')].filter(a => a.getAttribute("href") !== "#");
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    sectionLinks.forEach(link => link.classList.toggle("active", link.hash === `#${entry.target.id}`));
+  });
+}, { rootMargin: "-25% 0px -60% 0px", threshold: 0 });
+sectionLinks.forEach(link => {
+  const section = document.querySelector(link.hash);
+  if (section) sectionObserver.observe(section);
 });
 
 (function () {
@@ -2672,5 +3245,89 @@ document.querySelectorAll(".hero .reveal").forEach((el) => el.classList.add("vis
 })();
 </script>
 
+
+<script>
+/* Self-starting bubble generator; does not depend on the page's other scripts. */
+(function () {
+  function addFizzBubbles() {
+    const layer = document.getElementById('backgroundBubbles');
+    if (!layer || layer.dataset.ready === '1') return;
+    layer.dataset.ready = '1';
+    const count = window.innerWidth <= 700 ? 48 : 90;
+    for (let i = 0; i < count; i++) {
+      const bubble = document.createElement('span');
+      bubble.className = 'bubble';
+      const size = 12 + Math.random() * 42;
+      bubble.style.setProperty('--size', size.toFixed(0) + 'px');
+      bubble.style.setProperty('--left', (Math.random() * 100).toFixed(2) + '%');
+      bubble.style.setProperty('--top', (Math.random() * 115).toFixed(2) + 'vh');
+      bubble.style.setProperty('--duration', (18 + Math.random() * 24).toFixed(1) + 's');
+      bubble.style.setProperty('--delay', (-Math.random() * 42).toFixed(1) + 's');
+      bubble.style.setProperty('--drift', (-70 + Math.random() * 140).toFixed(0) + 'px');
+      layer.appendChild(bubble);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addFizzBubbles, { once: true });
+  } else {
+    addFizzBubbles();
+  }
+  window.addEventListener('pageshow', addFizzBubbles);
+})();
+</script>
+
+<div id="progress" aria-hidden="true"></div>
+<script>
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.features .card,.staff-card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+</script>
+<script>
+async function srv(){const a=document.getElementById('srvState'),b=document.getElementById('srvPlayers');
+try{const r=await fetch('https://api.mcsrvstat.us/3/play.fizzmc.fun');if(!r.ok)throw 0;const d=await r.json();
+a.textContent=d.online?'● Server open':'● Server closed';a.className=d.online?'on':'off';
+b.textContent=d.online&&d.players?d.players.online+' / '+d.players.max+' players online':''}
+catch(e){a.textContent='Status unavailable';a.className='';b.textContent=''}}
+srv();setInterval(srv,60000);
+// Original rank art: a fizzing bottle in each rank colour
+const hues={Nitro:'#ff6fb5',Spark:'#4ee07a',Blaze:'#ff8a3d',Nova:'#a77bff',Fizz:'#3fe6ff',Influencer:'#ffd84a',YouTuber:'#ff5560','YouTuber+':'#ffb02e'};
+document.querySelectorAll('.view-perks').forEach(b=>{const box=b.closest('.card').querySelector('.shulker-box'),c=hues[b.dataset.rank];if(!box||!c)return;
+box.innerHTML=`<svg class="bottle" viewBox="0 0 64 72" aria-hidden="true" style="filter:drop-shadow(0 0 10px ${c}88)">
+<rect x="25" y="2" width="14" height="9" rx="3" fill="#c9975b"/>
+<path d="M26 11h12v14c10 4 17 12 17 23a23 21 0 0 1-46 0c0-11 7-19 17-23z" fill="#ffffff18" stroke="#dff8ff" stroke-width="2"/>
+<path d="M13 45q9-6 19 0t19 0c2 13-7 22-19 22s-21-9-19-22z" fill="${c}"/>
+<g fill="#fff"><circle cx="24" cy="56" r="3"/><circle cx="39" cy="52" r="2"/><circle cx="34" cy="38" r="2.5"/><circle cx="29" cy="27" r="1.5"/></g></svg>`});
+// Real shulker pictures: used when the file exists, otherwise the drawn box stays
+document.querySelectorAll('.view-perks').forEach(btn=>{const box=btn.closest('.card').querySelector('.shulker-box');if(!box)return;
+const i=new Image();i.className='real';i.alt='';i.onload=()=>box.replaceChildren(i);
+i.src='shulker-'+btn.dataset.rank.toLowerCase().replace('+','-plus')+'.png'});
+</script>
+<style>
+#lg{width:min(360px,92vw);padding:26px;border:1px solid var(--glass-border);border-radius:22px;background:#071725;color:var(--text);font-family:"Outfit",sans-serif;text-align:center;box-shadow:0 30px 80px #000a}
+#lg::backdrop{background:#000b;backdrop-filter:blur(6px)}
+#lg img{width:120px;height:120px;object-fit:contain;margin:8px auto;display:block;filter:drop-shadow(0 12px 18px #00eaff55)}
+#lg input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid var(--glass-border);background:#0d2438;color:#fff;font:inherit;text-align:center}
+#lg .btn{width:100%;margin-top:8px}#lg p{font-size:13px;color:var(--text-muted)}
+</style>
+<dialog id="lg" aria-labelledby="lgT"><form method="dialog" id="lgF">
+<h3 id="lgT">Your FizzMC profile</h3>
+<img id="lgHead" alt="Player head preview">
+<input id="lgName" placeholder="Minecraft username" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" required autocomplete="username" aria-label="Minecraft username">
+<p>3 to 16 letters, numbers or _. No password needed.</p>
+<button class="btn btn-primary">Save profile</button>
+<button type="button" class="btn" id="lgOut">Log out</button>
+<button type="button" class="btn" id="lgX">Cancel</button>
+</form></dialog>
+<script>
+(()=>{const $=id=>document.getElementById(id),dlg=$('lg'),input=$('lgName'),head=$('lgHead'),box=$('loginBox');let t;
+const show=n=>head.src='https://mc-heads.net/head/'+encodeURIComponent(n||'MHF_Steve');
+const saved=()=>{try{return localStorage.getItem('user')||''}catch(_){return''}};
+window.login=()=>{input.value=saved();show(input.value);$('lgOut').hidden=!input.value;dlg.showModal()};
+input.oninput=()=>{clearTimeout(t);t=setTimeout(()=>show(input.validity.valid?input.value:''),400)};
+$('lgF').onsubmit=()=>{try{localStorage.setItem('user',input.value)}catch(_){}renderLogin(input.value)};
+$('lgOut').onclick=()=>{try{localStorage.removeItem('user')}catch(_){}box.textContent='Login';dlg.close()};
+$('lgX').onclick=()=>dlg.close();
+box.tabIndex=0;box.setAttribute('role','button');box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();login()}};
+})();
+</script>
 </body>
 </html>
