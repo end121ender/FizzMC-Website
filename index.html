@@ -2329,6 +2329,27 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 .hero-axolotl{position:absolute;right:8%;bottom:110px;width:clamp(120px,13vw,190px);rotate:12deg;pointer-events:none;z-index:1}
 @media (max-width:1200px){.hero-axolotl{position:relative;right:auto;bottom:auto;display:block;width:110px;margin:12px auto 0}}
 </style>
+<style>
+.folds{display:grid;gap:10px;max-width:760px;margin:0 auto 20px;text-align:left}
+.fold{border:1px solid var(--glass-border);border-radius:14px;background:var(--glass);padding:0 16px}
+.fold summary{cursor:pointer;padding:14px 0}
+.fold summary span{float:right;color:var(--mint);font-variant-numeric:tabular-nums}
+.fold[open]{padding-bottom:12px}
+.fold h4{margin:8px 0 4px;color:var(--cyan)}
+.fold p,.fold ul,.fold ol{margin:0 0 8px;line-height:1.65}
+ .fold ul,.fold ol{padding-left:22px}
+.fold.rank{border-color:color-mix(in srgb,var(--c) 45%,transparent);border-left:4px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,transparent),var(--glass) 65%)}
+.fold.rank summary{display:flex;align-items:center;gap:12px;list-style:none}
+.fold.rank summary::-webkit-details-marker{display:none}
+.fold.rank svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 7px var(--c))}
+.fold.rank summary b{font:800 1.3rem "Bricolage Grotesque","Outfit",sans-serif;color:var(--c);text-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.fold.rank summary span{margin-left:auto;float:none}
+.fold.rank summary::after{content:"+";color:var(--c);font-size:1.3rem;width:14px;text-align:center}
+.fold.rank[open] summary::after{content:"−"}
+.fold.rank h4{color:var(--c)}
+.fold.legend{box-shadow:0 0 30px #ffb84d40}
+.fold.legend summary b{background:linear-gradient(90deg,#ffe27a,#ff9a5c,#ff78c8,#8fe8ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+</style>
 </head>
 
 <body>
@@ -2357,8 +2378,11 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
   <a href="#" class="active"><span class="nav-icon">⌂</span><span>Home</span></a>
   <a href="#staff"><span class="nav-icon">♙</span><span>Staff team</span></a>
   <a href="#ranks"><span class="nav-icon">✧</span><span>Ranks</span></a>
+  <a href="#freeranks"><span class="nav-icon">☆</span><span>Free ranks</span></a>
   <a href="#shop"><span class="nav-icon">▣</span><span>Store</span></a>
   <a href="#socials"><span class="nav-icon">◎</span><span>Community</span></a>
+  <a href="#rules"><span class="nav-icon">§</span><span>Rules</span></a>
+  <a href="#policy"><span class="nav-icon">ⓘ</span><span>Policy</span></a>
   <div class="sidenav-bottom">
     <div class="sidenav-status"><i></i> Server community</div>
     <span>FIZZMC • PLAY YOUR WAY</span>
@@ -2543,7 +2567,7 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
   <div class="section-inner">
     <span class="eyebrow reveal">Server perks</span>
     <h2 class="section-title reveal reveal-delay-1">Ranks</h2>
-    <p class="section-desc reveal reveal-delay-2">Ranks can be purchased by joining our Discord server and paying the owner directly, since Tebex is currently unavailable.</p>
+    <p class="section-desc reveal reveal-delay-2">Paid ranks are monthly and can be purchased by joining our Discord server and paying the owner directly, since Tebex is currently unavailable.</p>
     <div class="hero-actions reveal reveal-delay-3">
       <button type="button" class="btn btn-primary" onclick="window.location.href='https://discord.gg/zPNkMeRhwA'">Join Discord</button>
     </div>
@@ -2896,12 +2920,57 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
   </div>
 </div>
 
+<div class="shop" id="freeranks">
+  <div class="section-inner">
+    <h2 class="section-title">Free ranks</h2>
+    <p class="section-desc">Rank up just by playing. Type <code>/fizzranks</code> to open the menu, <code>/fizzranks progress</code> to see your stats and <code>/fizzrankup</code> to level up. Ranks go in order, and playtime, blocks, crops and kills are your totals.</p>
+    <div class="folds">
+<details class="fold rank" style="--c:#e7895b"><summary><svg viewBox="0 0 24 24" fill="#e7895b" aria-hidden="true"><path d="M7 8h10l4 9H3z"/><path d="M7 8h10l1 3H6z" fill="#fff" opacity=".45"/></svg><b>Copper</b><span>$2,500</span></summary>
+<h4>You pay</h4><p>$2,500 and 10 XP levels</p>
+<h4>You need</h4><ul><li>1 hour total playtime</li><li>150 blocks mined</li><li>50 crops harvested</li><li>30 mob kills</li><li>1 player kill</li></ul>
+<h4>You get</h4><ul><li>$2,500</li></ul></details>
+<details class="fold rank" style="--c:#d9dee6"><summary><svg viewBox="0 0 24 24" fill="#d9dee6" aria-hidden="true"><path d="M7 8h10l4 9H3z"/><path d="M7 8h10l1 3H6z" fill="#fff" opacity=".45"/></svg><b>Iron</b><span>$7,500</span></summary>
+<h4>You pay</h4><p>$7,500 and 20 XP levels</p>
+<h4>You need</h4><ul><li>3 hours total playtime</li><li>500 blocks mined</li><li>150 crops harvested</li><li>100 mob kills</li><li>2 player kills</li></ul>
+<h4>You get</h4><ul><li>$5,000</li><li>2 × Vote crate key</li></ul></details>
+<details class="fold rank" style="--c:#6c98ff"><summary><svg viewBox="0 0 24 24" fill="#6c98ff" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Lapis</b><span>$15,000</span></summary>
+<h4>You pay</h4><p>$15,000 and 30 XP levels</p>
+<h4>You need</h4><ul><li>6 hours total playtime</li><li>1,200 blocks mined</li><li>300 crops harvested</li><li>250 mob kills</li><li>4 player kills</li></ul>
+<h4>You get</h4><ul><li>$10,000</li><li>1 × cow spawner</li></ul></details>
+<details class="fold rank" style="--c:#ffd54a"><summary><svg viewBox="0 0 24 24" fill="#ffd54a" aria-hidden="true"><path d="M7 8h10l4 9H3z"/><path d="M7 8h10l1 3H6z" fill="#fff" opacity=".45"/></svg><b>Gold</b><span>$30,000</span></summary>
+<h4>You pay</h4><p>$30,000 and 45 XP levels</p>
+<h4>You need</h4><ul><li>12 hours total playtime</li><li>3,000 blocks mined</li><li>600 crops harvested</li><li>500 mob kills</li><li>7 player kills</li></ul>
+<h4>You get</h4><ul><li>$20,000</li><li>1 × zombie spawner</li><li>1 × chunk collector</li></ul></details>
+<details class="fold rank" style="--c:#ff625a"><summary><svg viewBox="0 0 24 24" fill="#ff625a" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Redstone</b><span>$60,000</span></summary>
+<h4>You pay</h4><p>$60,000 and 60 XP levels</p>
+<h4>You need</h4><ul><li>20 hours total playtime</li><li>6,000 blocks mined</li><li>1,200 crops harvested</li><li>800 mob kills</li><li>10 player kills</li></ul>
+<h4>You get</h4><ul><li>$40,000</li><li>2 × Tags crate key</li><li>1 × heart</li></ul></details>
+<details class="fold rank" style="--c:#55e6e0"><summary><svg viewBox="0 0 24 24" fill="#55e6e0" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Diamond</b><span>$120,000</span></summary>
+<h4>You pay</h4><p>$120,000 and 80 XP levels</p>
+<h4>You need</h4><ul><li>35 hours total playtime</li><li>12,000 blocks mined</li><li>2,500 crops harvested</li><li>1,300 mob kills</li><li>15 player kills</li></ul>
+<h4>You get</h4><ul><li>$75,000</li><li>1 × blaze spawner</li><li>1 × chunk collector</li></ul></details>
+<details class="fold rank" style="--c:#3ddc84"><summary><svg viewBox="0 0 24 24" fill="#3ddc84" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Emerald</b><span>$250,000</span></summary>
+<h4>You pay</h4><p>$250,000 and 100 XP levels</p>
+<h4>You need</h4><ul><li>50 hours total playtime</li><li>25,000 blocks mined</li><li>5,000 crops harvested</li><li>2,000 mob kills</li><li>20 player kills</li></ul>
+<h4>You get</h4><ul><li>$150,000</li><li>3 × Special crate key</li><li>1 × heart</li></ul></details>
+<details class="fold rank" style="--c:#b98cff"><summary><svg viewBox="0 0 24 24" fill="#b98cff" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Amethyst</b><span>$500,000</span></summary>
+<h4>You pay</h4><p>$500,000 and 130 XP levels</p>
+<h4>You need</h4><ul><li>80 hours total playtime</li><li>50,000 blocks mined</li><li>10,000 crops harvested</li><li>3,500 mob kills</li><li>30 player kills</li></ul>
+<h4>You get</h4><ul><li>$300,000</li><li>1 × iron golem spawner</li><li>1 × chunk collector</li></ul></details>
+<details class="fold rank legend" style="--c:#ffb84d"><summary><svg viewBox="0 0 24 24" fill="#ffb84d" aria-hidden="true"><path d="M3 19V7l5 5 4-8 4 8 5-5v12z"/><path d="M3 16h18v3H3z" fill="#fff" opacity=".45"/></svg><b>Legend</b><span>$1,000,000</span></summary>
+<h4>You pay</h4><p>$1,000,000 and 160 XP levels</p>
+<h4>You need</h4><ul><li>120 hours total playtime</li><li>100,000 blocks mined</li><li>20,000 crops harvested</li><li>5,000 mob kills</li><li>40 player kills</li></ul>
+<h4>You get</h4><ul><li>$500,000</li><li>2 × creeper spawner</li><li>5 × ShadowDevil crate key</li><li>2 × chunk collector</li><li>2 × heart</li><li>x2 shards in the AFK zone</li></ul></details>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="perksModal" aria-hidden="true">
   <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="perksModalTitle">
     <button type="button" class="modal-close" id="perksModalCloseBtn" aria-label="Close perks menu">&times;</button>
     <h3 id="perksModalTitle">Rank perks</h3>
     <div id="perksModalContent" class="perks-content"></div>
-    <p class="perks-note">This rank is permanent and syncs across Discord and Minecraft after purchase!</p>
+    <p class="perks-note">This is a monthly rank. It syncs across Discord and Minecraft after purchase.</p>
   </div>
 </div>
 
@@ -2916,6 +2985,32 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
   </div>
 </div>
 
+
+<div class="shop" id="rules">
+  <div class="section-inner">
+    <h2 class="section-title">Rules</h2>
+    <div class="folds">
+<details class="fold"><summary><b>Discord rules</b></summary><ol><li><b>Respect everyone.</b> No toxic, racist, sexist, homophobic or threatening behaviour.</li><li><b>Respect the staff.</b> They give their time for free.</li><li><b>No spam.</b> No emoji floods, CAPS or message flooding.</li><li><b>Never ping @everyone.</b></li><li><b>No ghost pings.</b></li><li><b>Don’t ping HyperDev, Dev or JrDev</b> unless it’s about a development issue.</li><li><b>No advertising</b> without permission.</li><li><b>Jokes are fine, attacks aren’t.</b> Dark humor is allowed; insulting family, real-life problems or threats are not.</li><li><b>English only</b> in public chat.</li><li><b>Clean names and avatars.</b> Nothing offensive, NSFW or staff-like.</li><li><b>No leaks or doxxing.</b> No IPs, personal info, private DMs or out-of-context “proof”.</li><li><b>Use the right channel.</b></li><li><b>No soundboard spam</b> in voice chats.</li><li><b>No extensions or bots</b> in Discord minigames.</li><li><b>Don’t spam staff in DMs.</b> Open a ticket and wait.</li><li><b>No impersonation</b> of staff, YouTubers or players.</li><li><b>No alt accounts</b> to bypass punishments or spy.</li><li><b>No NSFW content.</b> Keep it PG-13 or lower.</li><li><b>No political or religious debates.</b></li><li><b>No begging or pressure</b> for items, ranks or roles.</li><li><b>No false reports</b> or ticket abuse.</li></ol></details>
+<details class="fold"><summary><b>In-game rules</b></summary><ol><li><b>No hacks or unfair advantages.</b> No cheats, hacked clients, macros, scripts, dupes or exploits, and no explaining how to use them.</li><li><b>No bug abuse.</b> Report it, don’t farm it.</li><li><b>No alt abuse or ban evasion.</b> All related accounts may be punished.</li><li><b>No impersonation.</b></li><li><b>No spam.</b></li><li><b>No personal attacks,</b> real-life threats or family insults.</li><li><b>No advertising</b> of servers, IPs or Discords.</li><li><b>No witch-hunting.</b> Take proof to staff instead of accusing publicly.</li><li><b>PvP is fine, excessive griefing isn’t.</b> Don’t ruin the server just to annoy people.</li><li><b>No scamming.</b></li><li><b>No lag machines.</b> Chunk reloading tricks or redstone that hurts the server can get you banned.</li><li><b>Don’t start your in-game name</b> with “_”.</li><li><b>Discord rules apply in game too.</b></li></ol></details>
+<details class="fold"><summary><b>Staff rules</b></summary><ol><li><b>Staff behavior.</b> Always act professionally and respectfully. Staff is a responsibility, not a privilege.</li><li><b>Follow player rules.</b> Staff follow all player rules at all times. No exceptions.</li><li><b>Follow internal regulations.</b> Follow the procedures and guidelines set by the Owner and JrOwner.</li><li><b>No abuse of power.</b> No favoritism, revenge or selective enforcement. Commands and tools are for moderation only.</li><li><b>No corruption.</b> Don’t bypass rules for friends, partners or allies.</li><li><b>Evidence-based actions.</b> All punishments must have clear evidence.</li><li><b>Professional punishments.</b> Punishments must be fair, justified and proportional.</li><li><b>Confidentiality.</b> Staff discussions, logs and internal info stay private.</li><li><b>No public arguments.</b> Handle conflicts privately. No arguing with players in public.</li><li><b>Availability and activity.</b> Be reasonably active and responsive. Inactivity without notice may lead to demotion.</li><li><b>Proper communication.</b> Communicate clearly, calmly and respectfully with players.</li><li><b>Representing the server.</b> Misconduct in game or on Discord that harms the server’s reputation may lead to punishment.</li><li><b>Use permissions responsibly.</b> Commands and tools are only for moderation, support or server administration.</li><li><b>Chain of command.</b> Respect higher staff decisions. Disputes are handled internally.</li><li><b>Accountability.</b> Breaking staff rules may result in warnings, demotion or removal.</li><li><b>Staff exclusivity.</b> No staff positions on other Minecraft or Discord servers without explicit Owner or JrOwner approval.</li><li><b>Minimum age.</b> Staff must be at least 14 years old. False info means immediate removal.</li><li><b>No in-game abuse.</b> No staff powers (OP commands, teleport, items, kits, creative mode) for personal gain, trolling or griefing.</li><li><b>Player disputes.</b> Stay neutral in PvP, trade, land and economy disputes. Only step in as the server rules allow.</li><li><b>Admin tools.</b> OP commands, WorldEdit, plugins and consoles are only for support, event setup or bug fixes.</li><li><b>Events and content.</b> Events, rewards and promotions run by staff need Owner or JrOwner approval. No unsanctioned giveaways or perks.</li><li><b>Logging.</b> Log all staff actions that affect players (punishments, teleports, kit grants, resets) where possible.</li><li><b>No exploiting bugs.</b> No exploiting Minecraft bugs or plugin glitches outside official testing or patching.</li><li><b>Fair play example.</b> Model fair play. Breaking the economy, griefing or favoring clans or friends is forbidden.</li><li><b>Keys and rewards.</b> All keys, event rewards and other in-game prizes need the Owner’s approval before distribution.</li><li><b>Owner and dev accounts.</b> Never punish, ban, mute or otherwise affect an Owner or Dev account without the Owner’s explicit permission.</li><li><b>JrOwner obligations.</b> The JrOwner is part of the staff team and respects all Owner decisions. They may not change server or Discord rules without the Owner’s written approval.</li><li><b>Alt accounts.</b> Moderators must ban all alt accounts that violate server rules.</li><li><b>Action reporting.</b> Announce all actions against players (punishments, teleports, kit grants and so on) in staff chat with a ping to the Owner.</li></ol><p>All staff rules are enforced by the Owner and JrOwner. Decisions are final.</p></details>
+<details class="fold"><summary><b>For everyone</b></summary><ul><li><b>Staff discretion.</b> Harmful behaviour can be punished even if it isn’t listed.</li><li><b>No loopholes.</b> Slang, symbols, other languages or creative spelling still count.</li><li><b>Don’t encourage rule-breaking.</b></li><li><b>No mini-modding.</b> Leave enforcement to staff.</li><li><b>No rule-lawyering.</b></li><li><b>Appeals:</b> open a ticket. Don’t DM the owner’s personal account or random staff. Every ban is reviewed internally and the decision is final.</li></ul></details>
+    </div>
+  </div>
+</div>
+
+<div class="shop" id="policy">
+  <div class="section-inner">
+    <h2 class="section-title">Server policy</h2>
+    <div class="folds">
+<details class="fold"><summary><b>Agreement</b></summary><p>By joining the FizzMC server or Discord you agree to these rules and this policy.</p></details>
+<details class="fold"><summary><b>Virtual items and ownership</b></summary><p>Buying a rank does not give you ownership of any virtual item, rank, kit, key, currency, perk or account data. You get a limited, personal, non-transferable permission to use the perks on FizzMC while your monthly rank is active.</p><p>Virtual items have no real-money value. They may not be sold or traded for real money, and may be changed, removed or reset, for example during balance changes, bug fixes, wipes or punishments.</p><p>Paid ranks are billed monthly. Perks end when the paid month ends unless you renew.</p></details><details class="fold"><summary><b>Changes by the Owner</b></summary><p>The Owner can change the rules, this policy, ranks, perks, kits, prices and any other part of the server at any time, with or without notice. Changes may be announced on Discord.</p><p>By continuing to play, you accept the current version.</p></details>
+<details class="fold"><summary><b>Purchases and refunds</b></summary><p>Ranks are bought through our Discord by paying the owner directly. If you are under 18, get a parent or guardian’s permission first.</p><p>For a payment problem or refund request, open a ticket. The Owner decides each case. A punishment for breaking rules does not automatically entitle you to a refund.</p></details>
+<details class="fold"><summary><b>Privacy</b></summary><p>The server records your username, playtime and gameplay stats for rank progress. Staff log actions such as punishments.</p><p>The username you enter on this website is saved only in your browser. The site loads content from other services (mc-heads.net, mcsrvstat.us, YouTube, Google Fonts and Flaticon), which can see your IP address.</p></details>
+<details class="fold"><summary><b>Staff conduct</b></summary><p>Staff are bound by the staff rules listed in the Rules section.</p></details>
+    </div>
+    <p class="section-desc">FizzMC is not an official Minecraft service and is not approved by or associated with Mojang or Microsoft.</p>
+  </div>
+</div>
 
 <footer>
   FizzMC © 2026— All rights reserved. Website made by Dev+ Zya_TheDevil. Founder of FizzMC: GamerFine Owner: Axolotlz
@@ -3022,8 +3117,10 @@ const rankPerksData = {
   Nitro: {
     title: "Nitro",
     items: [
+      "Billed monthly.",
       "One-time rewards: 100k Money.",
-      "VIP Lounge, Diamond AFK Zone.",
+      "VIP Lounge.",
+      "Obtain x2 Shards Amount in AFKZONES",
       "Custom Nitro Kit plus Nitro Prefix.",
       "Workbench access and 6 Private Vaults.",
       "4 AH slots, 12 Homes, and basic server perks."
@@ -3035,7 +3132,7 @@ const rankPerksData = {
       "Price: 4 dollars/month.",
       "One-time Rewards: 500k Money, and 3k Gems, 1k Shards",
       "Obtain x2 Shards Amount in AFKZONES",
-      "Special Access: Diamond AFK Zone, VIP Lounge (Discord), and Diamond Events.",
+      "Special Access: VIP Lounge (Discord).",
       "Flight in non-PvP and non-parkour areas.",
       "Commands & Utilities: Workbench (/wb), 8 Private Vaults, 50 Chest Shops, 15 Homes, and 10 AH Slots.",
       "Cosmetics: Unique SPARK Prefix and the Spark Kit."
@@ -3048,7 +3145,7 @@ const rankPerksData = {
       "One-time Rewards: 750k Money, 7k Gems, 1.25k Shards and a one-time server crate key gift.",
       "Obtain x3 Shards Amount in AFKZONES",
       "Gameplay Advantages: Keep XP on death.",
-      "Flight & Access: Fly (non-PvP/Parkour), Diamond AFK Zone, VIP Lounge, and Diamond Events.",
+      "Flight & Access: Fly (non-PvP/Parkour) and VIP Lounge.",
       "Commands & Utilities: Workbench (/wb), 10 Private Vaults, 75 Chest Shops, 18 Homes, and 15 AH Slots.",
       "Cosmetics: Unique BLAZE Prefix and the Blaze Kit."
     ]
@@ -3060,7 +3157,7 @@ const rankPerksData = {
       "One-time Rewards: 1m Money, 8k Gems, 1 Added Heart, 1.5k Shards and 2 server crate key gifts.",
       "Obtain x4 Shards Amount in AFKZONES",
       "Gameplay Advantages: Keep XP on death and access to in-game Voice Chat.",
-      "Flight & Access: Fly, Diamond AFK Zone, VIP Lounge, and Diamond Events.",
+      "Flight & Access: Fly and VIP Lounge.",
       "Commands & Utilities: /wb, /echest, Nickname change (Discord + in-game), 12 Private Vaults, 100 Chest Shops, 20 Homes, and 20 AH Slots.",
       "Cosmetics: Unique NOVA Prefix and the Nova Kit."
     ]
@@ -3073,7 +3170,7 @@ const rankPerksData = {
       "Obtain x5 Shards Amount in AFKZONES",
       "Gameplay Advantages: Keep XP on death, in-game Voice Chat, and access to /kittycanoon.",
       "Ultimate Perk: Pay the server with in-game money for 1 custom NPC via Discord ticket.",
-      "Flight & Access: Fly, Diamond AFK Zone, VIP Lounge, and Diamond Events.",
+      "Flight & Access: Fly and VIP Lounge.",
       "Commands & Utilities: /wb, /echest, /anvil, /loom, Nickname change, 15 Private Vaults, 150 Chest Shops, 25 Homes, and 25 AH Slots.",
       "Cosmetics: Unique FIZZ Prefix and the Fizz Kit."
     ]
@@ -3081,7 +3178,9 @@ const rankPerksData = {
   Influencer: {
     title: "Influencer",
     items: [
-      "Special Access: VIP Lounge, Diamond AFK Zone, and Diamond Events.",
+      "Billed monthly.",
+      "Special Access: VIP Lounge.",
+      "Obtain x4 Shards Amount in AFKZONES",
       "Flight in non-PvP and non-parkour areas.",
       "Commands & Utilities: Workbench (/wb), 9 Private Vaults, 7 AH slots, and 16 Homes.",
       "Cosmetics: Unique INFLUENCER Prefix and the Influencer Kit.",
@@ -3091,7 +3190,9 @@ const rankPerksData = {
   YouTuber: {
     title: "YouTuber",
     items: [
-      "Special Access: VIP Lounge, Diamond AFK Zone, and Diamond Events.",
+      "Billed monthly.",
+      "Special Access: VIP Lounge.",
+      "Obtain x4 Shards Amount in AFKZONES",
       "Flight in non-PvP and non-parkour areas.",
       "Commands & Utilities: Workbench (/wb), /echest, /anvil, /loom, Nickname change, 12 Private Vaults, 15 Chest Shops, 20 Homes, and 15 AH slots.",
       "Cosmetics: Unique YouTuber Prefix and the YouTuber Kit.",
@@ -3101,7 +3202,9 @@ const rankPerksData = {
   "YouTuber+": {
     title: "YouTuber+",
     items: [
-      "Special Access: VIP Lounge, Diamond AFK Zone, and Diamond Events.",
+      "Billed monthly.",
+      "Special Access: VIP Lounge.",
+      "Obtain x5 Shards Amount in AFKZONES",
       "Flight in non-PvP and non-parkour areas.",
       "Commands & Utilities: Workbench (/wb), /echest, /anvil, /loom, Nickname change, 15 Private Vaults, 20 Chest Shops, 25 Homes, and 20 AH slots.",
       "Cosmetics: Unique YouTuber+ Prefix and the YouTuber+ Kit.",
