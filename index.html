@@ -2347,6 +2347,8 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 .fold.rank summary::after{content:"+";color:var(--c);font-size:1.3rem;width:14px;text-align:center}
 .fold.rank[open] summary::after{content:"−"}
 .fold.rank h4{color:var(--c)}
+.pfx{font-weight:800;color:var(--c);padding:1px 7px;border:1px solid var(--c);border-radius:6px;box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent)}
+.legend .pfx{color:#ffd27a}
 .fold.legend{box-shadow:0 0 30px #ffb84d40}
 .fold.legend summary b{background:linear-gradient(90deg,#ffe27a,#ff9a5c,#ff78c8,#8fe8ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 </style>
@@ -2923,44 +2925,44 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 <div class="shop" id="freeranks">
   <div class="section-inner">
     <h2 class="section-title">Free ranks</h2>
-    <p class="section-desc">Rank up just by playing. Type <code>/fizzranks</code> to open the menu, <code>/fizzranks progress</code> to see your stats and <code>/fizzrankup</code> to level up. Ranks go in order, and playtime, blocks, crops and kills are your totals.</p>
+    <p class="section-desc">Rank up just by playing. Every rank comes with its own special prefix. Type <code>/fizzranks</code> to open the menu, <code>/fizzranks progress</code> to see your stats and <code>/fizzrankup</code> to level up. Ranks go in order, and playtime, blocks, crops and kills are your totals.</p>
     <div class="folds">
 <details class="fold rank" style="--c:#e7895b"><summary><svg viewBox="0 0 24 24" fill="#e7895b" aria-hidden="true"><path d="M7 8h10l4 9H3z"/><path d="M7 8h10l1 3H6z" fill="#fff" opacity=".45"/></svg><b>Copper</b><span>$2,500</span></summary>
 <h4>You pay</h4><p>$2,500 and 10 XP levels</p>
 <h4>You need</h4><ul><li>1 hour total playtime</li><li>150 blocks mined</li><li>50 crops harvested</li><li>30 mob kills</li><li>1 player kill</li></ul>
-<h4>You get</h4><ul><li>$2,500</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Copper]</span> prefix</li><li>$2,500</li></ul></details>
 <details class="fold rank" style="--c:#d9dee6"><summary><svg viewBox="0 0 24 24" fill="#d9dee6" aria-hidden="true"><path d="M7 8h10l4 9H3z"/><path d="M7 8h10l1 3H6z" fill="#fff" opacity=".45"/></svg><b>Iron</b><span>$7,500</span></summary>
 <h4>You pay</h4><p>$7,500 and 20 XP levels</p>
 <h4>You need</h4><ul><li>3 hours total playtime</li><li>500 blocks mined</li><li>150 crops harvested</li><li>100 mob kills</li><li>2 player kills</li></ul>
-<h4>You get</h4><ul><li>$5,000</li><li>2 × Vote crate key</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Iron]</span> prefix</li><li>$5,000</li><li>2 × Vote crate key</li></ul></details>
 <details class="fold rank" style="--c:#6c98ff"><summary><svg viewBox="0 0 24 24" fill="#6c98ff" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Lapis</b><span>$15,000</span></summary>
 <h4>You pay</h4><p>$15,000 and 30 XP levels</p>
 <h4>You need</h4><ul><li>6 hours total playtime</li><li>1,200 blocks mined</li><li>300 crops harvested</li><li>250 mob kills</li><li>4 player kills</li></ul>
-<h4>You get</h4><ul><li>$10,000</li><li>1 × cow spawner</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Lapis]</span> prefix</li><li>$10,000</li><li>1 × cow spawner</li></ul></details>
 <details class="fold rank" style="--c:#ffd54a"><summary><svg viewBox="0 0 24 24" fill="#ffd54a" aria-hidden="true"><path d="M7 8h10l4 9H3z"/><path d="M7 8h10l1 3H6z" fill="#fff" opacity=".45"/></svg><b>Gold</b><span>$30,000</span></summary>
 <h4>You pay</h4><p>$30,000 and 45 XP levels</p>
 <h4>You need</h4><ul><li>12 hours total playtime</li><li>3,000 blocks mined</li><li>600 crops harvested</li><li>500 mob kills</li><li>7 player kills</li></ul>
-<h4>You get</h4><ul><li>$20,000</li><li>1 × zombie spawner</li><li>1 × chunk collector</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Gold]</span> prefix</li><li>$20,000</li><li>1 × zombie spawner</li></ul></details>
 <details class="fold rank" style="--c:#ff625a"><summary><svg viewBox="0 0 24 24" fill="#ff625a" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Redstone</b><span>$60,000</span></summary>
 <h4>You pay</h4><p>$60,000 and 60 XP levels</p>
 <h4>You need</h4><ul><li>20 hours total playtime</li><li>6,000 blocks mined</li><li>1,200 crops harvested</li><li>800 mob kills</li><li>10 player kills</li></ul>
-<h4>You get</h4><ul><li>$40,000</li><li>2 × Tags crate key</li><li>1 × heart</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Redstone]</span> prefix</li><li>$40,000</li><li>2 × Tags crate key</li><li>1 × heart</li></ul></details>
 <details class="fold rank" style="--c:#55e6e0"><summary><svg viewBox="0 0 24 24" fill="#55e6e0" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Diamond</b><span>$120,000</span></summary>
 <h4>You pay</h4><p>$120,000 and 80 XP levels</p>
 <h4>You need</h4><ul><li>35 hours total playtime</li><li>12,000 blocks mined</li><li>2,500 crops harvested</li><li>1,300 mob kills</li><li>15 player kills</li></ul>
-<h4>You get</h4><ul><li>$75,000</li><li>1 × blaze spawner</li><li>1 × chunk collector</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Diamond]</span> prefix</li><li>$75,000</li><li>1 × blaze spawner</li></ul></details>
 <details class="fold rank" style="--c:#3ddc84"><summary><svg viewBox="0 0 24 24" fill="#3ddc84" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Emerald</b><span>$250,000</span></summary>
 <h4>You pay</h4><p>$250,000 and 100 XP levels</p>
 <h4>You need</h4><ul><li>50 hours total playtime</li><li>25,000 blocks mined</li><li>5,000 crops harvested</li><li>2,000 mob kills</li><li>20 player kills</li></ul>
-<h4>You get</h4><ul><li>$150,000</li><li>3 × Special crate key</li><li>1 × heart</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Emerald]</span> prefix</li><li>$150,000</li><li>3 × Special crate key</li><li>1 × heart</li></ul></details>
 <details class="fold rank" style="--c:#b98cff"><summary><svg viewBox="0 0 24 24" fill="#b98cff" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M6 4h12l-3 6H9z" fill="#fff" opacity=".45"/></svg><b>Amethyst</b><span>$500,000</span></summary>
 <h4>You pay</h4><p>$500,000 and 130 XP levels</p>
 <h4>You need</h4><ul><li>80 hours total playtime</li><li>50,000 blocks mined</li><li>10,000 crops harvested</li><li>3,500 mob kills</li><li>30 player kills</li></ul>
-<h4>You get</h4><ul><li>$300,000</li><li>1 × iron golem spawner</li><li>1 × chunk collector</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Amethyst]</span> prefix</li><li>$300,000</li><li>1 × iron golem spawner</li></ul></details>
 <details class="fold rank legend" style="--c:#ffb84d"><summary><svg viewBox="0 0 24 24" fill="#ffb84d" aria-hidden="true"><path d="M3 19V7l5 5 4-8 4 8 5-5v12z"/><path d="M3 16h18v3H3z" fill="#fff" opacity=".45"/></svg><b>Legend</b><span>$1,000,000</span></summary>
 <h4>You pay</h4><p>$1,000,000 and 160 XP levels</p>
 <h4>You need</h4><ul><li>120 hours total playtime</li><li>100,000 blocks mined</li><li>20,000 crops harvested</li><li>5,000 mob kills</li><li>40 player kills</li></ul>
-<h4>You get</h4><ul><li>$500,000</li><li>2 × creeper spawner</li><li>5 × ShadowDevil crate key</li><li>2 × chunk collector</li><li>2 × heart</li><li>x2 shards in the AFK zone</li></ul></details>
+<h4>You get</h4><ul><li>Special <span class="pfx">[Legend]</span> prefix</li><li>$500,000</li><li>2 × creeper spawner</li><li>5 × ShadowDevil crate key</li><li>2 × heart</li><li>x2 shards in the AFK zone</li></ul></details>
     </div>
   </div>
 </div>
@@ -3013,7 +3015,7 @@ body::after{background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent
 </div>
 
 <footer>
-  FizzMC © 2026— All rights reserved. Website made by Hyper Dev Zya_TheDevil. Founder of FizzMC: GamerFine Owner: Xrealzox
+  FizzMC © 2026— All rights reserved. Website made by Dev+ Zya_TheDevil. Founder of FizzMC: GamerFine Owner: Axolotlz
 </footer>
 
 <script>
