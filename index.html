@@ -3398,56 +3398,63 @@ open.addEventListener('click',e=>{if(wide.matches){e.stopImmediatePropagation();
 #kitTip{position:absolute;z-index:20;width:max-content;max-width:220px;padding:10px 12px;border-radius:10px;background:#050d18;border:1px solid var(--cyan);font-size:13px;line-height:1.5;pointer-events:none}
 #kitTip strong{display:block;font-size:14px}
 .kit p{font-size:12px;color:var(--text-muted);margin:8px 0 0}
+.kit-slot.on{border-color:var(--cyan);background:#12324a}
+.kit-stats{margin-top:12px;padding:12px;border:1px solid var(--glass-border);border-radius:12px;background:#071725}
+.kit-stats h5{margin:0 0 4px;font-size:1rem}
+.kit .kit-stats p{margin:0 0 8px;font-size:13px}
+.kit-stats table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.kit-stats th,.kit-stats td{padding:6px 4px;border-top:1px solid var(--glass-border);text-align:left;vertical-align:top}
+.kit-stats td:last-child,.kit-stats th:last-child{text-align:right;font-weight:700;color:var(--mint)}
 </style>
 <script>
 (()=>{
   const KITS = {
     "nitro": [
-      {"f": "nitro_helmet",      "m": "netherite_helmet",     "n": "Nitro Helmet",      "c": "#E43A96", "q": 1,  "l": ["Protection VI", "Unbreaking III", "Mending I"]},
-      {"f": "nitro_chestplate",  "m": "netherite_chestplate", "n": "Nitro Chestplate",  "c": "#E43A96", "q": 1,  "l": ["Protection VI", "Unbreaking III", "Mending I"]},
-      {"f": "nitro_leggings",    "m": "netherite_leggings",   "n": "Nitro Leggings",    "c": "#E43A96", "q": 1,  "l": ["Protection VI", "Unbreaking III", "Mending I"]},
-      {"f": "nitro_boots",       "m": "netherite_boots",      "n": "Nitro Boots",       "c": "#E43A96", "q": 1,  "l": ["Protection VI", "Unbreaking III", "Mending I"]},
-      {"f": "nitro_sword",       "m": "netherite_sword",      "n": "Nitro Sword",       "c": "#E43A96", "q": 1,  "l": ["Sharpness V", "Unbreaking III", "Mending I"]},
-      {"f": "nitro_pickaxe",     "m": "netherite_pickaxe",    "n": "Nitro Pickaxe",     "c": "#E43A96", "q": 1,  "l": ["Efficiency VI", "Fortune V", "Unbreaking III", "Mending I"]},
-      {"f": "nitro_axe",         "m": "netherite_axe",        "n": "Nitro Axe",         "c": "#E43A96", "q": 1,  "l": ["Efficiency VI", "Unbreaking III", "Mending I"]},
-      {"f": "nitro_shovel",      "m": "netherite_shovel",     "n": "Nitro Shovel",      "c": "#E43A96", "q": 1,  "l": ["Efficiency VI", "Unbreaking III", "Mending I"]},
+      {"f": "nitro_helmet",      "m": "netherite_helmet",     "n": "Nitro Helmet",      "c": "#E43A96", "q": 1,  "l": ["Protection III", "Unbreaking III", "Mending I"]},
+      {"f": "nitro_chestplate",  "m": "netherite_chestplate", "n": "Nitro Chestplate",  "c": "#E43A96", "q": 1,  "l": ["Protection III", "Unbreaking III", "Mending I"]},
+      {"f": "nitro_leggings",    "m": "netherite_leggings",   "n": "Nitro Leggings",    "c": "#E43A96", "q": 1,  "l": ["Protection III", "Unbreaking III", "Mending I"]},
+      {"f": "nitro_boots",       "m": "netherite_boots",      "n": "Nitro Boots",       "c": "#E43A96", "q": 1,  "l": ["Protection III", "Unbreaking III", "Mending I"]},
+      {"f": "nitro_sword",       "m": "netherite_sword",      "n": "Nitro Sword",       "c": "#E43A96", "q": 1,  "l": ["Sharpness III", "Unbreaking III", "Mending I"]},
+      {"f": "nitro_pickaxe",     "m": "netherite_pickaxe",    "n": "Nitro Pickaxe",     "c": "#E43A96", "q": 1,  "l": ["Efficiency IV", "Fortune III", "Unbreaking III", "Mending I"]},
+      {"f": "nitro_axe",         "m": "netherite_axe",        "n": "Nitro Axe",         "c": "#E43A96", "q": 1,  "l": ["Efficiency IV", "Unbreaking III", "Mending I"]},
+      {"f": "nitro_shovel",      "m": "netherite_shovel",     "n": "Nitro Shovel",      "c": "#E43A96", "q": 1,  "l": ["Efficiency IV", "Unbreaking III", "Mending I"]},
       {"f": "shield",            "m": "shield",               "n": "Shield",            "c": "#ffffff", "q": 1,  "l": []}
     ],
     "spark": [
-      {"f": "spark_helmet",      "m": "iron_helmet",          "n": "Spark Helmet",      "c": "#1A8A46", "q": 1,  "l": ["Protection VII", "Unbreaking III", "Mending I"]},
-      {"f": "spark_chestplate",  "m": "iron_chestplate",      "n": "Spark Chestplate",  "c": "#1A8A46", "q": 1,  "l": ["Protection VII", "Unbreaking III", "Mending I"]},
-      {"f": "spark_leggings",    "m": "iron_leggings",        "n": "Spark Leggings",    "c": "#1A8A46", "q": 1,  "l": ["Protection VII", "Unbreaking III", "Mending I"]},
-      {"f": "spark_boots",       "m": "iron_boots",           "n": "Spark Boots",       "c": "#1A8A46", "q": 1,  "l": ["Protection VII", "Unbreaking III", "Mending I"]},
-      {"f": "spark_sword",       "m": "iron_sword",           "n": "Spark Blade",       "c": "#1A8A46", "q": 1,  "l": ["Sharpness VII", "Unbreaking III", "Mending I"]},
-      {"f": "spark_pickaxe",     "m": "iron_pickaxe",         "n": "Spark Pickaxe",     "c": "#1A8A46", "q": 1,  "l": ["Efficiency VII", "Fortune III", "Unbreaking III", "Mending I"]},
-      {"f": "spark_axe",         "m": "iron_axe",             "n": "Spark Axe",         "c": "#1A8A46", "q": 1,  "l": ["Efficiency VII", "Unbreaking III", "Mending I"]},
-      {"f": "spark_shovel",      "m": "iron_shovel",          "n": "Spark Shovel",      "c": "#1A8A46", "q": 1,  "l": ["Efficiency VII", "Unbreaking III", "Mending I"]},
+      {"f": "spark_helmet",      "m": "iron_helmet",          "n": "Spark Helmet",      "c": "#1A8A46", "q": 1,  "l": ["Protection III", "Unbreaking III", "Mending I"]},
+      {"f": "spark_chestplate",  "m": "iron_chestplate",      "n": "Spark Chestplate",  "c": "#1A8A46", "q": 1,  "l": ["Protection III", "Unbreaking III", "Mending I"]},
+      {"f": "spark_leggings",    "m": "iron_leggings",        "n": "Spark Leggings",    "c": "#1A8A46", "q": 1,  "l": ["Protection III", "Unbreaking III", "Mending I"]},
+      {"f": "spark_boots",       "m": "iron_boots",           "n": "Spark Boots",       "c": "#1A8A46", "q": 1,  "l": ["Protection III", "Unbreaking III", "Mending I"]},
+      {"f": "spark_sword",       "m": "iron_sword",           "n": "Spark Blade",       "c": "#1A8A46", "q": 1,  "l": ["Sharpness IV", "Unbreaking III", "Mending I"]},
+      {"f": "spark_pickaxe",     "m": "iron_pickaxe",         "n": "Spark Pickaxe",     "c": "#1A8A46", "q": 1,  "l": ["Efficiency IV", "Fortune III", "Unbreaking III", "Mending I"]},
+      {"f": "spark_axe",         "m": "iron_axe",             "n": "Spark Axe",         "c": "#1A8A46", "q": 1,  "l": ["Efficiency IV", "Unbreaking III", "Mending I"]},
+      {"f": "spark_shovel",      "m": "iron_shovel",          "n": "Spark Shovel",      "c": "#1A8A46", "q": 1,  "l": ["Efficiency IV", "Unbreaking III", "Mending I"]},
       {"f": "shield",            "m": "shield",               "n": "Shield",            "c": "#ffffff", "q": 1,  "l": []},
       {"f": "steak",             "m": "cooked_beef",          "n": "Cooked Beef",       "c": "#ffffff", "q": 32, "l": []},
       {"f": "arrow",             "m": "arrow",                "n": "Arrow",             "c": "#ffffff", "q": 16, "l": []}
     ],
     "blaze": [
-      {"f": "blaze_helmet",      "m": "golden_helmet",        "n": "Blaze Helmet",      "c": "#D7BC1E", "q": 1,  "l": ["Protection VIII", "Unbreaking III", "Mending I"]},
-      {"f": "blaze_chestplate",  "m": "golden_chestplate",    "n": "Blaze Chestplate",  "c": "#D7BC1E", "q": 1,  "l": ["Protection VIII", "Unbreaking III", "Mending I"]},
-      {"f": "blaze_leggings",    "m": "golden_leggings",      "n": "Blaze Leggings",    "c": "#D7BC1E", "q": 1,  "l": ["Protection VIII", "Unbreaking III", "Mending I"]},
-      {"f": "blaze_boots",       "m": "golden_boots",         "n": "Blaze Boots",       "c": "#D7BC1E", "q": 1,  "l": ["Protection VIII", "Unbreaking III", "Mending I"]},
-      {"f": "blaze_sword",       "m": "golden_sword",         "n": "Blaze Sword",       "c": "#D7BC1E", "q": 1,  "l": ["Sharpness VIII", "Unbreaking III", "Mending I"]},
-      {"f": "blaze_pickaxe",     "m": "golden_pickaxe",       "n": "Blaze Pickaxe",     "c": "#D7BC1E", "q": 1,  "l": ["Efficiency VIII", "Fortune III", "Unbreaking III", "Mending I"]},
-      {"f": "blaze_axe",         "m": "golden_axe",           "n": "Blaze Axe",         "c": "#D7BC1E", "q": 1,  "l": ["Efficiency VIII", "Unbreaking III", "Mending I"]},
-      {"f": "blaze_shovel",      "m": "golden_shovel",        "n": "Blaze Shovel",      "c": "#D7BC1E", "q": 1,  "l": ["Efficiency VIII", "Unbreaking III", "Mending I"]},
+      {"f": "blaze_helmet",      "m": "golden_helmet",        "n": "Blaze Helmet",      "c": "#D7BC1E", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "blaze_chestplate",  "m": "golden_chestplate",    "n": "Blaze Chestplate",  "c": "#D7BC1E", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "blaze_leggings",    "m": "golden_leggings",      "n": "Blaze Leggings",    "c": "#D7BC1E", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "blaze_boots",       "m": "golden_boots",         "n": "Blaze Boots",       "c": "#D7BC1E", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "blaze_sword",       "m": "golden_sword",         "n": "Blaze Sword",       "c": "#D7BC1E", "q": 1,  "l": ["Sharpness V", "Unbreaking III", "Mending I"]},
+      {"f": "blaze_pickaxe",     "m": "golden_pickaxe",       "n": "Blaze Pickaxe",     "c": "#D7BC1E", "q": 1,  "l": ["Efficiency V", "Fortune III", "Unbreaking III", "Mending I"]},
+      {"f": "blaze_axe",         "m": "golden_axe",           "n": "Blaze Axe",         "c": "#D7BC1E", "q": 1,  "l": ["Efficiency V", "Unbreaking III", "Mending I"]},
+      {"f": "blaze_shovel",      "m": "golden_shovel",        "n": "Blaze Shovel",      "c": "#D7BC1E", "q": 1,  "l": ["Efficiency V", "Unbreaking III", "Mending I"]},
       {"f": "shield",            "m": "shield",               "n": "Shield",            "c": "#ffffff", "q": 1,  "l": []},
       {"f": "steak",             "m": "cooked_beef",          "n": "Cooked Beef",       "c": "#ffffff", "q": 32, "l": []},
       {"f": "arrow",             "m": "arrow",                "n": "Arrow",             "c": "#ffffff", "q": 16, "l": []}
     ],
     "nova": [
-      {"f": "nova_crown",           "m": "netherite_helmet",     "n": "Nova Crown",           "c": "#B71ED7", "q": 1,  "l": ["Protection IX", "Unbreaking III", "Mending I"]},
-      {"f": "nova_plate",           "m": "netherite_chestplate", "n": "Nova Chestplate",      "c": "#B71ED7", "q": 1,  "l": ["Protection IX", "Unbreaking III", "Mending I"]},
-      {"f": "nova_leggings",         "m": "netherite_leggings",   "n": "Nova Leggings",        "c": "#B71ED7", "q": 1,  "l": ["Protection IX", "Unbreaking III", "Mending I"]},
-      {"f": "nova_boots",            "m": "netherite_boots",      "n": "Nova Boots",           "c": "#B71ED7", "q": 1,  "l": ["Protection IX", "Unbreaking III", "Mending I"]},
-      {"f": "nova_sword",            "m": "netherite_sword",      "n": "Nova Sword",           "c": "#B71ED7", "q": 1,  "l": ["Sharpness IX", "Unbreaking III", "Mending I"]},
-      {"f": "nova_pickaxe",          "m": "netherite_pickaxe",    "n": "Nova Pickaxe",         "c": "#B71ED7", "q": 1,  "l": ["Efficiency IX", "Fortune III", "Unbreaking III", "Mending I"]},
-      {"f": "nova_axe",              "m": "netherite_axe",        "n": "Nova Axe",             "c": "#B71ED7", "q": 1,  "l": ["Efficiency IX", "Unbreaking III", "Mending I"]},
-      {"f": "nova_shovel",           "m": "netherite_shovel",     "n": "Nova Shovel",          "c": "#B71ED7", "q": 1,  "l": ["Efficiency IX", "Unbreaking III", "Mending I"]},
+      {"f": "nova_crown",           "m": "netherite_helmet",     "n": "Nova Crown",           "c": "#B71ED7", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "nova_plate",           "m": "netherite_chestplate", "n": "Nova Chestplate",      "c": "#B71ED7", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "nova_leggings",         "m": "netherite_leggings",   "n": "Nova Leggings",        "c": "#B71ED7", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "nova_boots",            "m": "netherite_boots",      "n": "Nova Boots",           "c": "#B71ED7", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "nova_sword",            "m": "netherite_sword",      "n": "Nova Sword",           "c": "#B71ED7", "q": 1,  "l": ["Sharpness VI", "Unbreaking III", "Mending I"]},
+      {"f": "nova_pickaxe",          "m": "netherite_pickaxe",    "n": "Nova Pickaxe",         "c": "#B71ED7", "q": 1,  "l": ["Efficiency V", "Fortune III", "Unbreaking III", "Mending I"]},
+      {"f": "nova_axe",              "m": "netherite_axe",        "n": "Nova Axe",             "c": "#B71ED7", "q": 1,  "l": ["Efficiency V", "Unbreaking III", "Mending I"]},
+      {"f": "nova_shovel",           "m": "netherite_shovel",     "n": "Nova Shovel",          "c": "#B71ED7", "q": 1,  "l": ["Efficiency V", "Unbreaking III", "Mending I"]},
       {"f": "shield",                "m": "shield",               "n": "Shield",               "c": "#ffffff", "q": 1,  "l": []},
       {"f": "steak",                 "m": "cooked_beef",          "n": "Cooked Beef",          "c": "#ffffff", "q": 32, "l": []},
       {"f": "nova_potion_healing",   "m": "potion",               "n": "Potion of Healing",    "c": "#ffffff", "q": 3,  "l": []},
@@ -3455,14 +3462,14 @@ open.addEventListener('click',e=>{if(wide.matches){e.stopImmediatePropagation();
       {"f": "arrow",                 "m": "arrow",                "n": "Arrow",                "c": "#ffffff", "q": 32, "l": []}
     ],
     "fizz": [
-      {"f": "fizz_helm",             "m": "netherite_helmet",     "n": "Fizz Helmet",          "c": "#1E66D7", "q": 1,  "l": ["Protection X", "Unbreaking III", "Mending I"]},
-      {"f": "fizz_plate",            "m": "netherite_chestplate", "n": "Fizz Chestplate",      "c": "#1E66D7", "q": 1,  "l": ["Protection X", "Unbreaking III", "Mending I"]},
-      {"f": "fizz_legs",             "m": "netherite_leggings",   "n": "Fizz Leggings",        "c": "#1E66D7", "q": 1,  "l": ["Protection X", "Unbreaking III", "Mending I"]},
-      {"f": "fizz_boots",            "m": "netherite_boots",      "n": "Fizz Boots",           "c": "#1E66D7", "q": 1,  "l": ["Protection X", "Unbreaking III", "Mending I"]},
-      {"f": "fizz_sword",            "m": "netherite_sword",      "n": "Fizz Sword",           "c": "#1E66D7", "q": 1,  "l": ["Sharpness X", "Unbreaking III", "Mending I"]},
-      {"f": "fizz_pickaxe",          "m": "netherite_pickaxe",    "n": "Fizz Pickaxe",         "c": "#1E66D7", "q": 1,  "l": ["Efficiency X", "Fortune III", "Unbreaking III", "Mending I"]},
-      {"f": "fizz_axe",              "m": "netherite_axe",        "n": "Fizz Axe",             "c": "#1E66D7", "q": 1,  "l": ["Efficiency X", "Unbreaking III", "Mending I"]},
-      {"f": "fizz_shovel",           "m": "netherite_shovel",     "n": "Fizz Shovel",          "c": "#1E66D7", "q": 1,  "l": ["Efficiency X", "Unbreaking III", "Mending I"]},
+      {"f": "fizz_helm",             "m": "netherite_helmet",     "n": "Fizz Helmet",          "c": "#1E66D7", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "fizz_plate",            "m": "netherite_chestplate", "n": "Fizz Chestplate",      "c": "#1E66D7", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "fizz_legs",             "m": "netherite_leggings",   "n": "Fizz Leggings",        "c": "#1E66D7", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "fizz_boots",            "m": "netherite_boots",      "n": "Fizz Boots",           "c": "#1E66D7", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "fizz_sword",            "m": "netherite_sword",      "n": "Fizz Sword",           "c": "#1E66D7", "q": 1,  "l": ["Sharpness VII", "Unbreaking III", "Mending I"]},
+      {"f": "fizz_pickaxe",          "m": "netherite_pickaxe",    "n": "Fizz Pickaxe",         "c": "#1E66D7", "q": 1,  "l": ["Efficiency VI", "Fortune III", "Unbreaking III", "Mending I"]},
+      {"f": "fizz_axe",              "m": "netherite_axe",        "n": "Fizz Axe",             "c": "#1E66D7", "q": 1,  "l": ["Efficiency VI", "Unbreaking III", "Mending I"]},
+      {"f": "fizz_shovel",           "m": "netherite_shovel",     "n": "Fizz Shovel",          "c": "#1E66D7", "q": 1,  "l": ["Efficiency VI", "Unbreaking III", "Mending I"]},
       {"f": "shield",                "m": "shield",               "n": "Shield",               "c": "#ffffff", "q": 1,  "l": []},
       {"f": "steak",                 "m": "cooked_beef",          "n": "Cooked Beef",          "c": "#ffffff", "q": 32, "l": []},
       {"f": "fizz_potion_healing",   "m": "potion",               "n": "Potion of Healing",    "c": "#ffffff", "q": 4,  "l": []},
@@ -3471,14 +3478,14 @@ open.addEventListener('click',e=>{if(wide.matches){e.stopImmediatePropagation();
       {"f": "arrow",                 "m": "arrow",                "n": "Arrow",                "c": "#ffffff", "q": 32, "l": []}
     ],
     "influencer": [
-      {"f": "influencer_helm",            "m": "iron_helmet",          "n": "Influencer Helmet",    "c": "#AF1ED7", "q": 1,  "l": ["Protection VIII", "Unbreaking III", "Mending I"]},
-      {"f": "influencer_plate",           "m": "iron_chestplate",      "n": "Influencer Chestplate","c": "#AF1ED7", "q": 1,  "l": ["Protection VIII", "Unbreaking III", "Mending I"]},
-      {"f": "influencer_legs",            "m": "iron_leggings",        "n": "Influencer Leggings",  "c": "#AF1ED7", "q": 1,  "l": ["Protection VIII", "Unbreaking III", "Mending I"]},
-      {"f": "influencer_boots",           "m": "iron_boots",           "n": "Influencer Boots",     "c": "#AF1ED7", "q": 1,  "l": ["Protection VIII", "Unbreaking III", "Mending I"]},
-      {"f": "influencer_sword",           "m": "iron_sword",           "n": "Influencer Sword",     "c": "#AF1ED7", "q": 1,  "l": ["Sharpness VIII", "Unbreaking III", "Mending I"]},
-      {"f": "influencer_pickaxe",         "m": "iron_pickaxe",         "n": "Influencer Pickaxe",   "c": "#AF1ED7", "q": 1,  "l": ["Efficiency VIII", "Fortune III", "Unbreaking III", "Mending I"]},
-      {"f": "influencer_axe",             "m": "iron_axe",             "n": "Influencer Axe",       "c": "#AF1ED7", "q": 1,  "l": ["Efficiency VIII", "Unbreaking III", "Mending I"]},
-      {"f": "influencer_shovel",          "m": "iron_shovel",          "n": "Influencer Shovel",    "c": "#AF1ED7", "q": 1,  "l": ["Efficiency VIII", "Unbreaking III", "Mending I"]},
+      {"f": "influencer_helm",            "m": "iron_helmet",          "n": "Influencer Helmet",    "c": "#AF1ED7", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "influencer_plate",           "m": "iron_chestplate",      "n": "Influencer Chestplate","c": "#AF1ED7", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "influencer_legs",            "m": "iron_leggings",        "n": "Influencer Leggings",  "c": "#AF1ED7", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "influencer_boots",           "m": "iron_boots",           "n": "Influencer Boots",     "c": "#AF1ED7", "q": 1,  "l": ["Protection IV", "Unbreaking III", "Mending I"]},
+      {"f": "influencer_sword",           "m": "iron_sword",           "n": "Influencer Sword",     "c": "#AF1ED7", "q": 1,  "l": ["Sharpness VI", "Unbreaking III", "Mending I"]},
+      {"f": "influencer_pickaxe",         "m": "iron_pickaxe",         "n": "Influencer Pickaxe",   "c": "#AF1ED7", "q": 1,  "l": ["Efficiency V", "Fortune III", "Unbreaking III", "Mending I"]},
+      {"f": "influencer_axe",             "m": "iron_axe",             "n": "Influencer Axe",       "c": "#AF1ED7", "q": 1,  "l": ["Efficiency V", "Unbreaking III", "Mending I"]},
+      {"f": "influencer_shovel",          "m": "iron_shovel",          "n": "Influencer Shovel",    "c": "#AF1ED7", "q": 1,  "l": ["Efficiency V", "Unbreaking III", "Mending I"]},
       {"f": "shield",                   "m": "shield",               "n": "Shield",               "c": "#ffffff", "q": 1,  "l": []},
       {"f": "steak",                    "m": "cooked_beef",          "n": "Cooked Beef",          "c": "#ffffff", "q": 32, "l": []},
       {"f": "influencer_potion_healing",  "m": "potion",               "n": "Potion of Healing",    "c": "#ffffff", "q": 4,  "l": []},
@@ -3487,28 +3494,28 @@ open.addEventListener('click',e=>{if(wide.matches){e.stopImmediatePropagation();
       {"f": "arrow",                    "m": "arrow",                "n": "Arrow",                "c": "#ffffff", "q": 32, "l": []}
     ],
     "youtuber": [
-      {"f": "youtuber_helm",           "m": "golden_helmet",        "n": "YouTuber Helmet",      "c": "#D7441E", "q": 1,  "l": ["Protection IX", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_plate",          "m": "golden_chestplate",    "n": "YouTuber Chestplate",  "c": "#D7441E", "q": 1,  "l": ["Protection IX", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_legs",           "m": "golden_leggings",      "n": "YouTuber Leggings",    "c": "#D7441E", "q": 1,  "l": ["Protection IX", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_boots",          "m": "golden_boots",         "n": "YouTuber Boots",       "c": "#D7441E", "q": 1,  "l": ["Protection IX", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_sword",          "m": "golden_sword",         "n": "YouTuber Sword",       "c": "#D7441E", "q": 1,  "l": ["Sharpness IX", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_pickaxe",        "m": "golden_pickaxe",       "n": "YouTuber Pickaxe",     "c": "#D7441E", "q": 1,  "l": ["Efficiency IX", "Fortune III", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_axe",            "m": "golden_axe",           "n": "YouTuber Axe",         "c": "#D7441E", "q": 1,  "l": ["Efficiency IX", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_shovel",         "m": "golden_shovel",        "n": "YouTuber Shovel",      "c": "#D7441E", "q": 1,  "l": ["Efficiency IX", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_helm",           "m": "golden_helmet",        "n": "YouTuber Helmet",      "c": "#D7441E", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plate",          "m": "golden_chestplate",    "n": "YouTuber Chestplate",  "c": "#D7441E", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_legs",           "m": "golden_leggings",      "n": "YouTuber Leggings",    "c": "#D7441E", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_boots",          "m": "golden_boots",         "n": "YouTuber Boots",       "c": "#D7441E", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_sword",          "m": "golden_sword",         "n": "YouTuber Sword",       "c": "#D7441E", "q": 1,  "l": ["Sharpness VII", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_pickaxe",        "m": "golden_pickaxe",       "n": "YouTuber Pickaxe",     "c": "#D7441E", "q": 1,  "l": ["Efficiency VI", "Fortune III", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_axe",            "m": "golden_axe",           "n": "YouTuber Axe",         "c": "#D7441E", "q": 1,  "l": ["Efficiency VI", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_shovel",         "m": "golden_shovel",        "n": "YouTuber Shovel",      "c": "#D7441E", "q": 1,  "l": ["Efficiency VI", "Unbreaking III", "Mending I"]},
       {"f": "steak",                   "m": "cooked_beef",          "n": "Cooked Beef",          "c": "#ffffff", "q": 32, "l": []},
       {"f": "youtuber_potion_healing", "m": "potion",               "n": "Potion of Healing",    "c": "#ffffff", "q": 4,  "l": []},
       {"f": "youtuber_potion_strength","m": "potion",               "n": "Potion of Strength",   "c": "#ffffff", "q": 2,  "l": []},
       {"f": "youtuber_potion_speed",   "m": "potion",               "n": "Potion of Speed",      "c": "#ffffff", "q": 1,  "l": []}
     ],
     "youtuber+": [
-      {"f": "youtuber_plus_crown",                   "m": "netherite_helmet",     "n": "YouTuber+ Helmet",               "c": "#E2BC3D", "q": 1,  "l": ["Protection X", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_plus_plate",                   "m": "netherite_chestplate", "n": "YouTuber+ Chestplate",           "c": "#E2BC3D", "q": 1,  "l": ["Protection X", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_plus_leggings",                 "m": "netherite_leggings",   "n": "YouTuber+ Leggings",             "c": "#E2BC3D", "q": 1,  "l": ["Protection X", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_plus_boots",                    "m": "netherite_boots",      "n": "YouTuber+ Boots",                "c": "#E2BC3D", "q": 1,  "l": ["Protection X", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_plus_sword",                    "m": "netherite_sword",      "n": "YouTuber+ Sword",                "c": "#E2BC3D", "q": 1,  "l": ["Sharpness X", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_plus_pickaxe",                  "m": "netherite_pickaxe",    "n": "YouTuber+ Pickaxe",              "c": "#E2BC3D", "q": 1,  "l": ["Efficiency X", "Fortune III", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_plus_axe",                      "m": "netherite_axe",        "n": "YouTuber+ Axe",                  "c": "#E2BC3D", "q": 1,  "l": ["Efficiency X", "Unbreaking III", "Mending I"]},
-      {"f": "youtuber_plus_shovel",                   "m": "netherite_shovel",     "n": "YouTuber+ Shovel",               "c": "#E2BC3D", "q": 1,  "l": ["Efficiency X", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plus_crown",                   "m": "netherite_helmet",     "n": "YouTuber+ Helmet",               "c": "#E2BC3D", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plus_plate",                   "m": "netherite_chestplate", "n": "YouTuber+ Chestplate",           "c": "#E2BC3D", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plus_leggings",                 "m": "netherite_leggings",   "n": "YouTuber+ Leggings",             "c": "#E2BC3D", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plus_boots",                    "m": "netherite_boots",      "n": "YouTuber+ Boots",                "c": "#E2BC3D", "q": 1,  "l": ["Protection V", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plus_sword",                    "m": "netherite_sword",      "n": "YouTuber+ Sword",                "c": "#E2BC3D", "q": 1,  "l": ["Sharpness VII", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plus_pickaxe",                  "m": "netherite_pickaxe",    "n": "YouTuber+ Pickaxe",              "c": "#E2BC3D", "q": 1,  "l": ["Efficiency VI", "Fortune III", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plus_axe",                      "m": "netherite_axe",        "n": "YouTuber+ Axe",                  "c": "#E2BC3D", "q": 1,  "l": ["Efficiency VI", "Unbreaking III", "Mending I"]},
+      {"f": "youtuber_plus_shovel",                   "m": "netherite_shovel",     "n": "YouTuber+ Shovel",               "c": "#E2BC3D", "q": 1,  "l": ["Efficiency VI", "Unbreaking III", "Mending I"]},
       {"f": "shield",                                 "m": "shield",               "n": "Shield",                         "c": "#ffffff", "q": 1,  "l": []},
       {"f": "steak",                                  "m": "cooked_beef",          "n": "Cooked Beef",                    "c": "#ffffff", "q": 64, "l": []},
       {"f": "youtuber_plus_potion_strong_healing",    "m": "potion",               "n": "Potion of Healing II",           "c": "#ffffff", "q": 6,  "l": []},
@@ -3518,6 +3525,46 @@ open.addEventListener('click',e=>{if(wide.matches){e.stopImmediatePropagation();
       {"f": "arrow",                                  "m": "arrow",                "n": "Arrow",                          "c": "#ffffff", "q": 64, "l": []}
     ]
   };
+
+  /*STATS*/
+  // Vanilla values: [netherite, diamond, iron]
+  const ARMOR = {
+    helmet:     {'Armor': [3,3,2], 'Durability': [407,363,165]},
+    chestplate: {'Armor': [8,8,6], 'Durability': [592,528,240]},
+    leggings:   {'Armor': [6,6,5], 'Durability': [555,495,225]},
+    boots:      {'Armor': [3,3,2], 'Durability': [481,429,195]}
+  };
+  const TOOLS = {
+    sword:   {'Attack damage': [8,7,6],     'Attack speed': [1.6,1.6,1.6], 'Durability': [2031,1561,250]},
+    pickaxe: {'Attack damage': [6,5,4],     'Attack speed': [1.2,1.2,1.2], 'Durability': [2031,1561,250], 'Mining speed': [9,8,6]},
+    axe:     {'Attack damage': [10,9,9],    'Attack speed': [1,1,0.9],     'Durability': [2031,1561,250], 'Mining speed': [9,8,6]},
+    shovel:  {'Attack damage': [6.5,5.5,4.5], 'Attack speed': [1,1,1],     'Durability': [2031,1561,250], 'Mining speed': [9,8,6]}
+  };
+  // up: diamond + (netherite - diamond) / by.  down: diamond - (diamond - iron) / by.
+  const TIERS = {
+    'fizz': {}, 'youtuber': {}, 'youtuber+': {},
+    'nova': {up: 2}, 'influencer': {up: 2}, 'blaze': {up: 3},
+    'spark': {down: 3}, 'nitro': {down: 2}
+  };
+  const fmt = v => String(+v.toFixed(2));
+  const rule = t => t.up ? 'diamond + (netherite − diamond) / ' + t.up
+                  : t.down ? 'diamond − (diamond − iron) / ' + t.down
+                  : 'vanilla netherite';
+  const calc = (t, [n, d, i], round) => {
+    let v = n, f = fmt(n) + ' (netherite)';
+    if (t.up)   { v = d + (n - d) / t.up;   f = `${fmt(d)} + (${fmt(n)} − ${fmt(d)}) / ${t.up}`; }
+    if (t.down) { v = d - (d - i) / t.down; f = `${fmt(d)} − (${fmt(d)} − ${fmt(i)}) / ${t.down}`; }
+    return {f, v: round ? Math.round(v) : +v.toFixed(3)};
+  };
+  const rowsFor = (kit, piece) => {
+    const t = TIERS[kit], base = ARMOR[piece] || TOOLS[piece];
+    if (!t || !base) return [];
+    const all = ARMOR[piece]
+      ? {...base, 'Toughness': [3,2,0], 'Knockback resistance %': [10,0,0]}
+      : base;
+    return Object.entries(all).map(([k, v]) => [k, calc(t, v, k === 'Durability')]);
+  };
+  /*END STATS*/
 
   const icon = m => [
     ['helmet', '⛑️'], ['chestplate', '👕'], ['leggings', '👖'], ['boots', '👢'],
@@ -3557,9 +3604,29 @@ open.addEventListener('click',e=>{if(wide.matches){e.stopImmediatePropagation();
       kit.append(
         el('h4', '', b.dataset.rank + ' kit'),
         grid,
-        el('p', '', 'Weekly kit, available every 7 days. Hover or tap an item.'),
+        el('p', '', 'Weekly kit, available every 7 days. Tap an item to see its stats and formulas.'),
         tip
       );
+
+      const name  = b.dataset.rank.toLowerCase();
+      const panel = el('div', 'kit-stats');
+      panel.setAttribute('aria-live', 'polite');
+      const stats = (it, slot) => {
+        grid.querySelector('.on')?.classList.remove('on');
+        slot.classList.add('on');
+        const rows = rowsFor(name, it.m.split('_').pop());
+        panel.replaceChildren(el('h5', '', it.n));
+        if (it.l.length) panel.append(el('p', '', it.l.join(', ')));
+        if (!rows.length) { panel.append(el('p', '', 'Normal vanilla item, no custom stats.')); return; }
+        const table = el('table');
+        const head  = table.insertRow();
+        ['Stat', 'Formula', 'Value'].forEach(x => head.append(el('th', '', x)));
+        rows.forEach(([k, r]) => {
+          const tr = table.insertRow();
+          [k, r.f, fmt(r.v)].forEach(x => tr.append(el('td', '', x)));
+        });
+        panel.append(el('p', '', 'Kit formula: ' + rule(TIERS[name])), table);
+      };
 
       items.forEach(it => {
         const s = el('button', 'kit-slot');
@@ -3583,12 +3650,16 @@ open.addEventListener('click',e=>{if(wide.matches){e.stopImmediatePropagation();
           tip.style.top  = (s.offsetTop + s.offsetHeight + 6) + 'px';
         };
 
-        s.onmouseenter = s.onfocus = s.onclick = show;
+        s.onmouseenter = s.onfocus = show;
+        s.onclick = () => { tip.hidden = true; stats(it, s); };
         s.onmouseleave = s.onblur = () => tip.hidden = true;
         grid.append(s);
       });
 
+      kit.append(panel);
       host.append(kit);
+      const first = items.findIndex(it => it.m.endsWith('chestplate'));
+      stats(items[first], grid.children[first]);
     }, 0);
   });
 })();
